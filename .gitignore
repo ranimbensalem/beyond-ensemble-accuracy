@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---- Project rules ----
+# Datasets are never pushed: each member downloads their own (links in README.md)
+D*/data/*
+!D*/data/.gitkeep
+catboost_info/
