@@ -248,17 +248,17 @@ def evaluate_paper_like(name, family, model, dataset, X, y):
     Xtr, Xte, ytr, yte = train_test_split(Xt, y, test_size=0.2, stratify=y, random_state=SEED)
     est = _clone(model)
     t = time.time(); est.fit(Xtr, ytr); ft = time.time() - t
-    return [dict(dataset=dataset, model=name, family=family, protocol="paper_like", split=0,
+    return [dict(dataset=dataset, model=name, family=family, protocol="paperlike", split=0,
                  **_row(est, Xtr, ytr, Xte, yte, ft))]
 
 
-def run_all(models, out_csv, datasets=DATASETS, protocols=("strict", "paper_like")):
+def run_all(models, out_csv, datasets=DATASETS, protocols=("strict", "paperlike")):
     """models = {"Model name": ("Family", sklearn_estimator)}"""
     warnings.filterwarnings("ignore")
     rows = []
     for d in datasets:
         try:
-            data = {"strict": load_dataset(d, dedup=True), "paper_like": load_dataset(d, dedup=False)}
+            data = {"strict": load_dataset(d, dedup=True), "paperlike": load_dataset(d, dedup=False)}
         except FileNotFoundError as e:
             print(f"[skip] {d}: {e}"); continue
         for name, (family, model) in models.items():

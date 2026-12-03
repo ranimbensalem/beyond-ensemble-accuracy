@@ -108,7 +108,7 @@ def evaluate_paperlike(X, y, dataset, models):
         pos = 1
         rows.append({
             "dataset": dataset, "model": name, "family": family,
-            "protocol": "paper-like", "split": 0,
+            "protocol": "paperlike", "split": 0,
             "accuracy": accuracy_score(y_te, pred),
             "precision": precision_score(y_te, pred, pos_label=pos, zero_division=0),
             "recall": recall_score(y_te, pred, pos_label=pos),
@@ -132,7 +132,7 @@ def evaluate(X, y, dataset, protocol="both", models=None):
     frames = []
     if protocol in ("both", "strict"):
         frames.append(evaluate_strict(X, y, dataset, models))
-    if protocol in ("both", "paper-like"):
+    if protocol in ("both", "paperlike"):
         frames.append(evaluate_paperlike(X, y, dataset, models))
     return pd.concat(frames, ignore_index=True)
 
