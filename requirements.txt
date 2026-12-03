@@ -6,4 +6,6 @@ xgboost
 lightgbm
 catboost
 matplotlib
+seaborn
+ucimlrepo
 jupyter
