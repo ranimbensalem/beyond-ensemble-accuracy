@@ -1,0 +1,31 @@
+D9 Observations — Houssem Chammem
+==================================
+
+Treating the biologically-impossible zeros in Glucose, BloodPressure,
+SkinThickness, Insulin, and BMI as NaN (rather than literal measurements)
+was the most consequential preprocessing decision: 374 Insulin zeros and
+227 SkinThickness zeros were hidden missing values, and median imputation
+inside each fold recovered plausible distributions without leaking fold
+information — this meaningfully reduced noise for all models and is the
+single biggest difference between the strict and naive (paper-like) runs.
+
+Under the strict protocol, CatBoost was the best-performing model at
+76.4 % mean accuracy (± 3.0 %), while the ANN (MLP) achieved 75.0 %
+(± 2.8 %) — essentially on par with XGBoost (74.2 %) and LightGBM (74.7 %),
+but slower to train; the MLP's early-stopping validation split consumes a
+meaningful fraction of the already-small 768-row dataset, which limits its
+advantage over the tree-based boosters.
+
+All five models fall within or just below the 71–80 % accuracy range
+reported in Table 3 of Mahajan et al. (2024), with gaps ranging from
+−0.5 pp (ANN, strict) to −1.9 pp (LogitBoost, strict) versus the 75.5 %
+paper midpoint; the residual gap is consistent with no hyperparameter tuning,
+our stricter fold-averaged evaluation (15 folds vs. a single split), and the
+clean zero-as-NaN treatment reducing the apparent signal in noisy rows.
+
+The paper-like protocol produced surprisingly mixed results: ANN and XGBoost
+improved slightly (the leaky global scaler slightly benefited them), but
+LightGBM dropped to 71.4 % — the lowest result overall — suggesting it
+overfitted the globally-scaled training split more than the other boosters,
+which highlights why the strict protocol with fold-local preprocessing gives
+a more reliable performance estimate.

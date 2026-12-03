@@ -39,3 +39,73 @@ pip install -r requirements.txt
 | D11 | Diabetic Retinopathy Debrecen | https://archive.ics.uci.edu/dataset/329/diabetic+retinopathy+debrecen |
 
 Put the downloaded file in the `data/` folder of the dataset.
+
+---
+
+## D9 — Pima Indians Diabetes (Houssem Chammem, branch `houssem-chammem`)
+
+### Install
+
+```bash
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# macOS / Linux
+source .venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+### Get the dataset
+
+Download `diabetes.csv` from Kaggle:
+<https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database>
+
+Place the file at `D9/data/diabetes.csv`.
+
+### Run experiments
+
+```bash
+# From the repo root:
+python D9/run_experiments.py
+```
+
+This produces `results/results_houssemC.csv` (columns: dataset, model, family,
+protocol, split, accuracy, precision, recall, f1, roc_auc, pr_auc, fit_time,
+train_accuracy).
+
+### Generate analysis plots and gap table
+
+```bash
+python D9/analysis.py
+```
+
+Outputs written to `results/`:
+- `D9_mlp_vs_best_ensemble.png` — MLP vs best ensemble on accuracy and F1
+- `D9_training_time.png` — mean training time per model
+- `D9_paper_gap.csv` — gap vs Table 3 of Mahajan et al. (2024)
+
+Also writes `D9/D9_interpretation.txt` with observations.
+
+### Preprocessing notes (D9 known issue)
+
+Columns `Glucose`, `BloodPressure`, `SkinThickness`, `Insulin`, and `BMI`
+contain zeros that are biologically impossible in a living adult; these are
+hidden missing values.  `D9/load_dataset.py` converts them to `NaN` before
+any train/test split.  Exact duplicate rows are removed at load time (strict
+protocol only).  Imputation (median) is performed inside the pipeline on
+training data only — no information leaks across the CV fold boundary.
+
+### Models added (Houssem Chammem)
+
+| Name | Family | Key parameters |
+|------|--------|----------------|
+| XGBoost | Boosting | 300 trees, max_depth=3, learning_rate=0.1, seed=42 |
+| LightGBM | Boosting | 300 trees, learning_rate=0.05, seed=42 |
+| ANN (MLP) | ANN | hidden=(64,32), alpha=1e-3, early_stopping=True, seed=42 |
+
+All wrapped in `Pipeline([SimpleImputer(median), StandardScaler, model])`.
+
+### Experiment log
+
+See `D9/experiment_log.md` for a full record of run parameters and notes.
