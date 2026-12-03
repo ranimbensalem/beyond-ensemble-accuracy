@@ -10,6 +10,20 @@ Usage in a notebook:
         ...
 """
 
+from catboost import CatBoostClassifier
+from lightgbm import LGBMClassifier
+from sklearn.base import BaseEstimator, ClassifierMixin
+from sklearn.ensemble import (AdaBoostClassifier, BaggingClassifier, ExtraTreesClassifier,
+                              GradientBoostingClassifier, RandomForestClassifier,
+                              StackingClassifier)
+from sklearn.linear_model import LogisticRegression
+from sklearn.neural_network import MLPClassifier
+from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
+from scipy.special import expit
+from xgboost import XGBClassifier
+
+from .models_iram import Dagging, random_subspace
+
 SEED = 42
 
 # Fixed model names: use exactly these in results.csv so the merge works.
