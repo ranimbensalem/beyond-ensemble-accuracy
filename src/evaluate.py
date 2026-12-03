@@ -27,7 +27,7 @@ HOW TO USE IT (in a notebook)
 -----------------------------
     from src.evaluate import evaluate, save_results
     strict = evaluate(X, y, dataset='D6', protocol='strict')
-    save_results(strict, 'results.csv')
+    save_results(strict, '../results/D6.csv')
 """
 import time        # to measure how long training takes
 import warnings    # to hide warning messages during the run
@@ -64,7 +64,7 @@ from src.models import get_models   # our 16 models
 
 SEED = 42   # same seed everywhere -> same results every run
 
-# Every results.csv has exactly these 13 columns, in this order.
+# Every results file has exactly these 13 columns, in this order.
 # Same columns for the whole team -> we can merge all CSVs later.
 COLUMNS = [
     "dataset", "model", "family", "protocol", "split",

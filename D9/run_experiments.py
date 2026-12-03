@@ -19,7 +19,7 @@ Metrics per split
 
 Output
 ------
-  results/results_houssemC.csv   — columns match COLUMNS in src/evaluate.py
+  results/D9.csv   — columns match COLUMNS in src/evaluate.py
 
 Usage
 -----
@@ -71,7 +71,7 @@ def get_models():
 warnings.filterwarnings("ignore")
 
 SEED = 42
-RESULTS_PATH = _ROOT / "results" / "results_houssemC.csv"
+RESULTS_PATH = _ROOT / "results" / "D9.csv"
 
 COLUMNS = [
     "dataset", "model", "family", "protocol", "split",

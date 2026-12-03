@@ -6,7 +6,7 @@
 | Author         | Houssem Chammem |
 | Branch         | houssem-chammem |
 | Dataset        | D9 — Pima Indians Diabetes (768 rows, 268 pos / 500 neg) |
-| Result file    | results/results_houssemC.csv |
+| Result file    | results/D9.csv |
 
 ---
 
@@ -50,4 +50,4 @@
 - CatBoost and LogitBoost contributed by Houssem Langar (branch houssem-langar);
   included in results if available in the merged models.py at run time.
 - Remaining 10 ensemble models (bagging, stacking families) not yet implemented
-  by any team member — their rows are absent from results_houssemC.csv.
+  by any team member — their rows are absent from D9.csv.

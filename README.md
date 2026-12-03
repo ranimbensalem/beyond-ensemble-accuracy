@@ -13,8 +13,8 @@ src/
 D1/ D2/ D4/ D6/ D8/ D9/ D10/ D11/
   data/          the dataset file (NOT pushed to Git)
   Dx.ipynb       load, explore, run all models, compare with the paper
-  results.csv    the results of this dataset
-results/         all results merged + statistics
+results/
+  Dx.csv         the results of each dataset (D1.csv, D2.csv, ...)
 ```
 
 ## Setup
@@ -70,7 +70,7 @@ Place the file at `D9/data/diabetes.csv`.
 python D9/run_experiments.py
 ```
 
-This produces `results/results_houssemC.csv` (columns: dataset, model, family,
+This produces `results/D9.csv` (columns: dataset, model, family,
 protocol, split, accuracy, precision, recall, f1, roc_auc, pr_auc, fit_time,
 train_accuracy).
 

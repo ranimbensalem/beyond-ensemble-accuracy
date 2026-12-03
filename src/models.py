@@ -67,7 +67,7 @@ SEED = 42
 
 # ---------------------------------------------------------------------------
 # The 16 model names and their family.
-# Everybody must use EXACTLY these names in results.csv,
+# Everybody must use EXACTLY these names in the results files,
 # otherwise we cannot merge the team's results later.
 # ---------------------------------------------------------------------------
 MODEL_NAMES = {
