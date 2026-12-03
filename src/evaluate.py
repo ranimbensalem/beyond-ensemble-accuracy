@@ -96,7 +96,7 @@ def make_preprocessor():
     """The cleaning steps, applied column by column:
       * number columns : fill missing values with the MEDIAN, then scale (mean 0, std 1)
       * text columns   : fill missing values with the MOST FREQUENT value,
-                         then one-hot encode ("Male" -> [1, 0], "Female" -> [0, 1])
+                         then one-hot encode ("Female" -> [1, 0], "Male" -> [0, 1])
     Nothing is computed here yet: the median, mean and std are learned later,
     when .fit() is called on the TRAINING data.
     """
@@ -127,20 +127,8 @@ def remove_duplicates(X, y):
 def _strict(X, y, model):
     # 1. Remove duplicates BEFORE any split
     X, y = remove_duplicates(X, y)
-
-    # 2. Pipeline = [cleaning -> model]. When cross_validate trains it on a
-    #    training split, the median/mean/std are computed on that split ONLY,
-    #    then applied to the test split. -> no leakage.
     pipe = Pipeline([("prep", make_preprocessor()), ("model", clone(model))])
-
-    # 3. 5 folds x 3 repeats = 15 train/test splits.
-    #    "Stratified" = every fold keeps the same % of sick patients (71% on D6).
     cv = RepeatedStratifiedKFold(n_splits=5, n_repeats=3, random_state=SEED)
-
-    # cross_validate trains and tests the pipeline on the 15 splits.
-    #   return_train_score=True : also score on the training part (to see overfitting)
-    #   n_jobs=-1               : use all CPU cores (faster)
-    #   error_score="raise"     : stop with an error instead of hiding a problem
     out = cross_validate(pipe, X, y, cv=cv, scoring=SCORING, return_train_score=True,
                          n_jobs=-1, error_score="raise")
 
@@ -195,7 +183,7 @@ def evaluate(X, y, dataset, protocol="strict", models=None, verbose=True):
     models   : optional list of model names to run (default: all 16)
     verbose  : print one line per model while it runs
     """
-    warnings.filterwarnings("ignore")                       # hide library warnings
+    warnings.filterwarnings("ignore")                      
     run = _strict if protocol == "strict" else _paperlike   # choose the protocol
     all_rows = []
     for name, (family, model) in get_models().items():      # loop over the 16 models
@@ -214,7 +202,6 @@ def evaluate(X, y, dataset, protocol="strict", models=None, verbose=True):
 
 
 def save_results(df, path):
-    """Check that the table has the 13 columns, then save it as a CSV file."""
     missing = [c for c in COLUMNS if c not in df.columns]
     if missing:
         raise ValueError(f"missing columns: {missing}")
