@@ -225,20 +225,37 @@ def get_models():
         ) if _HAS_LGB else None,
     )
 
-    # ── Houssem Chammem: ANN (MLP) ───────────────────────────────────────────
-    # 2 hidden layers (64, 32), L2 regularisation alpha=1e-3,
-    # early stopping on a 10% validation split.
+    # ── Houssem Chammem: ANN (MLP) — improved ────────────────────────────────
+    # Architecture: 3 hidden layers (128, 64, 32) — deeper capacity to learn
+    #   non-linear interactions between glucose, BMI, insulin, age, etc.
+    # activation='relu' : faster convergence than tanh on tabular data.
+    # solver='adam'     : adaptive moment estimation, robust on small datasets.
+    # learning_rate='adaptive' : halves lr when training loss stops improving,
+    #   avoids overshooting the minimum on the small 768-row Pima dataset.
+    # batch_size=32     : mini-batch gradient descent; reduces variance of
+    #   gradient estimates versus full-batch, while remaining fast.
+    # alpha=5e-4        : L2 weight-decay; lighter than 1e-3 to let the deeper
+    #   network fit but still penalise large weights.
+    # early_stopping on 15% validation split with n_iter_no_change=20:
+    #   halts training once val-loss plateaus, preventing overfit on small data.
+    # max_iter=1000     : budget raised so adaptive lr has room to converge.
     # Scaling is ESSENTIAL for MLPs: StandardScaler in the pipeline ensures
     # the scaler is fitted on training data only — no leakage.
     models["ANN (MLP)"] = (
         "ANN",
         _pipe(
             MLPClassifier(
-                hidden_layer_sizes=(64, 32),
-                alpha=1e-3,
+                hidden_layer_sizes=(128, 64, 32),
+                activation="relu",
+                solver="adam",
+                alpha=5e-4,
+                batch_size=32,
+                learning_rate="adaptive",
+                learning_rate_init=1e-3,
+                max_iter=1000,
                 early_stopping=True,
-                validation_fraction=0.1,
-                max_iter=500,
+                validation_fraction=0.15,
+                n_iter_no_change=20,
                 random_state=SEED,
             )
         ),

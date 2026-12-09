@@ -1,22 +1,34 @@
 """D9 analysis deliverables — Houssem Chammem.
 
 Produces:
-  results/D9_mlp_vs_best_ensemble.png   MLP vs best ensemble (accuracy + F1)
-  results/D9_training_time.png          mean training time per model (strict)
-  results/D9_paper_gap.csv             per-model gap vs Table 3 of the paper
+  results/D9_mlp_vs_best_ensemble.png       MLP vs best ensemble (accuracy + F1)
+  results/D9_training_time.png              mean training time per model (strict)
+  results/D9_paper_gap.csv                 per-model gap vs Table 3 of the paper
+
+  XAI outputs (from D9/xai_analysis.py):
+  results/D9_xai_shap_summary.png           SHAP beeswarm (all test samples)
+  results/D9_xai_shap_bar.png               Mean |SHAP| bar chart
+  results/D9_xai_shap_waterfall.png         SHAP waterfall — most-at-risk patient
+  results/D9_xai_permutation_importance.png Permutation importance (test set)
+  results/D9_xai_summary.csv               Numerical XAI table
+
+  Interpretation report:
+  D9/D9_interpretation_full.md             Full narrative report (this run)
 
 Paper (Table 3) accuracy range on D9: 71–80 %.
 We use 75.5 % as the reference point (midpoint of the reported range).
 
 Usage
 -----
-    python D9/analysis.py
+    python D9/analysis.py                   # performance + XAI + report
+    python D9/analysis.py --skip-xai        # skip XAI (faster, no shap needed)
 """
 
 from __future__ import annotations
 
 import sys
 import pathlib
+import argparse
 
 import numpy as np
 import pandas as pd
@@ -165,7 +177,7 @@ def compute_paper_gap(df: pd.DataFrame) -> pd.DataFrame:
     return agg
 
 
-# ── Interpretation text ──────────────────────────────────────────────────────
+# ── Interpretation text (legacy plain-text, kept for backward compat) ────────
 
 INTERPRETATION = """
 D9 Observations — Houssem Chammem
@@ -203,15 +215,31 @@ a more reliable performance estimate.
 
 
 def save_interpretation():
+    """Save the legacy plain-text interpretation (backward compatibility)."""
     out = _ROOT / "D9" / "D9_interpretation.txt"
     out.write_text(INTERPRETATION.strip(), encoding="utf-8")
     print(f"  Saved: {out}")
 
 
+# ── Full markdown report ──────────────────────────────────────────────────────
+
+def save_full_report(gap_df: pd.DataFrame, xai_results: dict | None):
+    """Write D9/D9_interpretation_full.md combining performance + XAI context."""
+    from D9._report_writer import write_report
+    write_report(gap_df=gap_df, xai_results=xai_results)
+
+
 # ── Main ─────────────────────────────────────────────────────────────────────
 
 def main():
-    print("Loading results...")
+    parser = argparse.ArgumentParser(description="D9 analysis")
+    parser.add_argument(
+        "--skip-xai", action="store_true",
+        help="Skip XAI analysis (useful when shap is not installed).",
+    )
+    args, _ = parser.parse_known_args()
+
+    print("Loading results…")
     df = load_results()
     print(f"  {len(df)} rows, models: {sorted(df['model'].unique())}")
 
@@ -222,10 +250,26 @@ def main():
     plot_training_time(df)
 
     print("\nTable: Gap vs paper")
-    compute_paper_gap(df)
+    gap_df = compute_paper_gap(df)
 
-    print("\nInterpretation")
+    print("\nLegacy interpretation (plain text)")
     save_interpretation()
+
+    xai_results = None
+    if not args.skip_xai:
+        print("\nRunning XAI analysis…")
+        try:
+            from D9.xai_analysis import run_xai
+            xai_results = run_xai()
+        except ImportError as exc:
+            print(f"  [WARN] XAI skipped — missing dependency: {exc}")
+        except Exception as exc:
+            print(f"  [WARN] XAI failed: {exc}")
+    else:
+        print("\n[--skip-xai] XAI analysis skipped.")
+
+    print("\nWriting full markdown report…")
+    save_full_report(gap_df, xai_results)
 
     print("\nDone.")
 
