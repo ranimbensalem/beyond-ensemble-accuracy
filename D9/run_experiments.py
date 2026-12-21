@@ -48,6 +48,7 @@ from sklearn.metrics import (
 )
 from sklearn.preprocessing import StandardScaler
 from sklearn.impute import SimpleImputer
+from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import Pipeline
 
 # Allow running as a script from the repo root or from D9/
@@ -60,13 +61,26 @@ from D9.load_dataset import load_dataset
 from src.models import get_models as _shared_models
 
 
+def improved_ann():
+    """The improved ANN of D9 (Houssem Chammem): 3 hidden layers instead of 2.
+    Only used on D9, the shared ANN in src/models.py stays the same for everybody."""
+    return MLPClassifier(
+        hidden_layer_sizes=(128, 64, 32), activation="relu", solver="adam",
+        alpha=5e-4, batch_size=32, learning_rate="adaptive", learning_rate_init=1e-3,
+        max_iter=1000, early_stopping=True, validation_fraction=0.15,
+        n_iter_no_change=20, random_state=42)
+
+
 def get_models():
     """The shared src/models.py gives plain models: wrap each one in
-    Pipeline([imputer, scaler, model]), as this script expects."""
+    Pipeline([imputer, scaler, model]), as this script expects.
+    On D9 the ANN is replaced by the improved one."""
+    models = _shared_models()
+    models["ANN (MLP)"] = ("ANN", improved_ann())
     return {name: (family, Pipeline([("imputer", SimpleImputer(strategy="median")),
                                      ("scaler", StandardScaler()),
                                      ("model", model)]))
-            for name, (family, model) in _shared_models().items()}
+            for name, (family, model) in models.items()}
 
 warnings.filterwarnings("ignore")
 
