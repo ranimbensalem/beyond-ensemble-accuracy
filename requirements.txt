@@ -10,3 +10,4 @@ seaborn
 ucimlrepo
 jupyter
 ipykernel
+shap
