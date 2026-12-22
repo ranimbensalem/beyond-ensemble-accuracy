@@ -1,4 +1,4 @@
-﻿"""The 15 ensemble models of Mahajan et al. (2024) + our ANN.
+"""The 15 ensemble models of Mahajan et al. (2024) + our ANN.
 
 This file is SHARED: everybody imports the same models, so the results of
 the 8 datasets can be compared. Do not edit it in your dataset folder;
