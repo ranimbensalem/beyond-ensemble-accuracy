@@ -1,0 +1,47 @@
+model,sampler,param,type,mode_or_median,mode_freq_or_iqr
+CatBoost (Optuna TPE),tpe,depth,numeric,6,"IQR=1 [4, 7]"
+CatBoost (Optuna TPE),tpe,iterations,numeric,282,"IQR=128.5 [176, 525]"
+CatBoost (Optuna TPE),tpe,l2_leaf_reg,numeric,6.804,"IQR=5.625 [1.098, 14.81]"
+CatBoost (Optuna TPE),tpe,learning_rate,numeric,0.01905,"IQR=0.02042 [0.01344, 0.06054]"
+CatBoost (Optuna TPE),tpe,random_strength,numeric,3.178,"IQR=1.65 [0.1029, 4.983]"
+CatBoost (Optuna TPE),tpe,subsample,numeric,0.754,"IQR=0.2903 [0.6159, 0.988]"
+LightGBM (Optuna TPE),tpe,colsample_bytree,numeric,0.7533,"IQR=0.1027 [0.6261, 0.9506]"
+LightGBM (Optuna TPE),tpe,learning_rate,numeric,0.01853,"IQR=0.0165 [0.01339, 0.05404]"
+LightGBM (Optuna TPE),tpe,max_depth,numeric,3,"IQR=2.5 [3, 9]"
+LightGBM (Optuna TPE),tpe,min_child_samples,numeric,17,"IQR=9 [6, 28]"
+LightGBM (Optuna TPE),tpe,n_estimators,numeric,193,"IQR=111.5 [106, 401]"
+LightGBM (Optuna TPE),tpe,num_leaves,numeric,27,"IQR=19 [10, 62]"
+LightGBM (Optuna TPE),tpe,reg_alpha,numeric,0.1088,"IQR=0.1673 [0.0007561, 4.196]"
+LightGBM (Optuna TPE),tpe,reg_lambda,numeric,0.002096,"IQR=0.01655 [2.176e-05, 0.06834]"
+LightGBM (Optuna TPE),tpe,subsample,numeric,0.7359,"IQR=0.1182 [0.622, 0.9821]"
+PyTorch ANN (Optuna TPE),tpe,activation,categorical,silu,0.47 (3 unique)
+PyTorch ANN (Optuna TPE),tpe,arch,categorical,64_32,0.40 (5 unique)
+PyTorch ANN (Optuna TPE),tpe,batch_size,numeric,32,"IQR=48 [16, 64]"
+PyTorch ANN (Optuna TPE),tpe,dropout,numeric,0.2027,"IQR=0.1396 [0.05094, 0.4269]"
+PyTorch ANN (Optuna TPE),tpe,lr,numeric,0.002517,"IQR=0.006226 [0.0003064, 0.008988]"
+PyTorch ANN (Optuna TPE),tpe,lr_schedule,categorical,cosine,0.60 (2 unique)
+PyTorch ANN (Optuna TPE),tpe,optimizer,categorical,adamw,0.53 (2 unique)
+PyTorch ANN (Optuna TPE),tpe,use_batch_norm,categorical,False,0.53 (2 unique)
+PyTorch ANN (Optuna TPE),tpe,weight_decay,numeric,0.0005711,"IQR=0.001235 [2.607e-06, 0.00506]"
+PyTorch ANN (Random Search),random,activation,categorical,relu,0.67 (3 unique)
+PyTorch ANN (Random Search),random,arch,categorical,64_32,0.60 (4 unique)
+PyTorch ANN (Random Search),random,batch_size,numeric,32,"IQR=0 [16, 64]"
+PyTorch ANN (Random Search),random,dropout,numeric,0.01835,"IQR=0.2238 [0.002278, 0.3992]"
+PyTorch ANN (Random Search),random,lr,numeric,0.003228,"IQR=0.001173 [0.0003225, 0.008988]"
+PyTorch ANN (Random Search),random,lr_schedule,categorical,cosine,0.67 (2 unique)
+PyTorch ANN (Random Search),random,optimizer,categorical,adam,0.73 (2 unique)
+PyTorch ANN (Random Search),random,use_batch_norm,categorical,True,0.80 (2 unique)
+PyTorch ANN (Random Search),random,weight_decay,numeric,0.000231,"IQR=0.0002236 [1.534e-06, 0.0006797]"
+Random Forest (Optuna TPE),tpe,max_depth,numeric,0,"IQR=6.5 [0, 17]"
+Random Forest (Optuna TPE),tpe,max_features,categorical,sqrt,0.60 (2 unique)
+Random Forest (Optuna TPE),tpe,min_samples_leaf,numeric,3,"IQR=2 [1, 8]"
+Random Forest (Optuna TPE),tpe,min_samples_split,numeric,11,"IQR=7 [2, 15]"
+Random Forest (Optuna TPE),tpe,n_estimators,numeric,398,"IQR=247 [118, 592]"
+XGBoost (Optuna TPE),tpe,colsample_bytree,numeric,0.6186,"IQR=0.07244 [0.6067, 0.7607]"
+XGBoost (Optuna TPE),tpe,learning_rate,numeric,0.01819,"IQR=0.01124 [0.01025, 0.03647]"
+XGBoost (Optuna TPE),tpe,max_depth,numeric,7,"IQR=0 [6, 8]"
+XGBoost (Optuna TPE),tpe,min_child_weight,numeric,6,"IQR=1.5 [4, 10]"
+XGBoost (Optuna TPE),tpe,n_estimators,numeric,328,"IQR=76.5 [131, 580]"
+XGBoost (Optuna TPE),tpe,reg_alpha,numeric,0.01175,"IQR=1.496 [4.397e-06, 1.9]"
+XGBoost (Optuna TPE),tpe,reg_lambda,numeric,7.357e-05,"IQR=0.04912 [1.081e-06, 0.1565]"
+XGBoost (Optuna TPE),tpe,subsample,numeric,0.8586,"IQR=0.1259 [0.7672, 0.9988]"

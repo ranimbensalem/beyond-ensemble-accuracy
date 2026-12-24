@@ -1,0 +1,8 @@
+scope,mean_spearman_rho,mean_kendall_tau
+Across 15 outer folds (Enhanced ANN SHAP),0.9049617049617051,0.7754689754689753
+Across 15 outer folds (Enhanced ANN Perm),0.792807192807193,0.6415584415584416
+Across 15 outer folds (CatBoost SHAP),0.9555777555777557,0.8643578643578641
+Across 15 outer folds (CatBoost Perm),0.8022644022644024,0.668109668109668
+Across 15 outer folds (Random Forest SHAP),0.9753579753579756,0.9301587301587301
+Across 15 outer folds (Random Forest Perm),0.8084582084582085,0.6756132756132756
+Across 5 ANN training seeds (Fold 0 SHAP),0.9447552447552449,0.8424242424242424

@@ -1,0 +1,46 @@
+check,model,split,output_space,additivity_max_err,additivity_mean_err,bg_samples,passed
+shap_additivity,Enhanced ANN,0,probability,4.699896383186797e-08,6.0026411572112305e-09,40,True
+shap_additivity,CatBoost,0,log_odds,3.9968028886505635e-15,1.1214233044591806e-15,734,True
+shap_additivity,Random Forest,0,probability,2.0261570199409107e-15,6.071626444368606e-16,734,True
+shap_additivity,Enhanced ANN,1,probability,5.3521308274184776e-08,8.523832331839391e-09,40,True
+shap_additivity,CatBoost,1,log_odds,5.329070518200751e-15,1.2867311383057967e-15,734,True
+shap_additivity,Random Forest,1,probability,2.4494295480792516e-15,6.094418259603247e-16,734,True
+shap_additivity,Enhanced ANN,2,probability,6.754045567269884e-08,6.5519645531507764e-09,40,True
+shap_additivity,CatBoost,2,log_odds,4.884981308350689e-15,1.0697964253589144e-15,734,True
+shap_additivity,Random Forest,2,probability,2.6645352591003757e-15,8.067194821277958e-16,734,True
+shap_additivity,Enhanced ANN,3,probability,8.447921001630831e-08,1.3338109265107489e-08,40,True
+shap_additivity,CatBoost,3,log_odds,5.329070518200751e-15,1.093084335857036e-15,735,True
+shap_additivity,Random Forest,3,probability,1.3322676295501878e-15,3.5627238863995803e-16,735,True
+shap_additivity,Enhanced ANN,4,probability,5.579226125540515e-08,9.804761188389983e-09,40,True
+shap_additivity,CatBoost,4,log_odds,6.661338147750939e-15,1.342410548234861e-15,735,True
+shap_additivity,Random Forest,4,probability,2.4980018054066022e-15,6.68276150871109e-16,735,True
+shap_additivity,Enhanced ANN,5,probability,4.6330692060614354e-08,8.602461794832022e-09,40,True
+shap_additivity,CatBoost,5,log_odds,5.329070518200751e-15,1.3900037521962854e-15,734,True
+shap_additivity,Random Forest,5,probability,1.887379141862766e-15,4.536490446578913e-16,734,True
+shap_additivity,Enhanced ANN,6,probability,7.5150480505215e-08,1.1390453344794686e-08,40,True
+shap_additivity,CatBoost,6,log_odds,4.440892098500626e-15,9.722559412151316e-16,734,True
+shap_additivity,Random Forest,6,probability,3.83026943495679e-15,9.652416245513992e-16,734,True
+shap_additivity,Enhanced ANN,7,probability,4.962637911720691e-08,8.388124171875648e-09,40,True
+shap_additivity,CatBoost,7,log_odds,4.440892098500626e-15,1.1535911115245767e-15,734,True
+shap_additivity,Random Forest,7,probability,1.7763568394002505e-15,4.2023440509413696e-16,734,True
+shap_additivity,Enhanced ANN,8,probability,4.609482240347518e-08,6.854521798369515e-09,40,True
+shap_additivity,CatBoost,8,log_odds,1.3322676295501878e-14,1.742155296770063e-15,735,True
+shap_additivity,Random Forest,8,probability,1.6653345369377348e-15,4.3035835217272706e-16,735,True
+shap_additivity,Enhanced ANN,9,probability,5.215303289229922e-08,6.12469816167729e-09,40,True
+shap_additivity,CatBoost,9,log_odds,4.440892098500626e-15,9.82137868300574e-16,735,True
+shap_additivity,Random Forest,9,probability,2.3314683517128287e-15,6.418109535787989e-16,735,True
+shap_additivity,Enhanced ANN,10,probability,5.979342865281012e-08,9.736264033460252e-09,40,True
+shap_additivity,CatBoost,10,log_odds,9.769962616701378e-15,2.086042691242023e-15,734,True
+shap_additivity,Random Forest,10,probability,1.4432899320127035e-15,4.914264194852776e-16,734,True
+shap_additivity,Enhanced ANN,11,probability,4.419889015894185e-08,9.0023614463488e-09,40,True
+shap_additivity,CatBoost,11,log_odds,6.217248937900877e-15,1.2903325750874442e-15,734,True
+shap_additivity,Random Forest,11,probability,2.7755575615628914e-15,8.450578137313811e-16,734,True
+shap_additivity,Enhanced ANN,12,probability,5.414567327832742e-08,1.1317079520907491e-08,40,True
+shap_additivity,CatBoost,12,log_odds,3.9968028886505635e-15,8.091919344733117e-16,734,True
+shap_additivity,Random Forest,12,probability,2.55351295663786e-15,7.009838437367693e-16,734,True
+shap_additivity,Enhanced ANN,13,probability,1.3267761667101752e-07,1.554976156337573e-08,40,True
+shap_additivity,CatBoost,13,log_odds,7.993605777301127e-15,1.6128378232221089e-15,735,True
+shap_additivity,Random Forest,13,probability,2.220446049250313e-15,4.802624600376445e-16,735,True
+shap_additivity,Enhanced ANN,14,probability,7.201687109159582e-08,8.550570235502715e-09,40,True
+shap_additivity,CatBoost,14,log_odds,7.993605777301127e-15,1.845290769003001e-15,735,True
+shap_additivity,Random Forest,14,probability,1.8318679906315083e-15,4.696266144636228e-16,735,True
