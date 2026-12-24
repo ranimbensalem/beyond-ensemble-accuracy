@@ -1,0 +1,31 @@
+<valuePolicy xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>Lab password policy</name>
+    <description>Matches the Keycloak policy: min 12, digits, uppercase, special</description>
+    <stringPolicy>
+        <limitations>
+            <minLength>12</minLength>
+            <maxLength>20</maxLength>
+            <minUniqueChars>8</minUniqueChars>
+            <limit>
+                <description>Lowercase</description>
+                <minOccurs>1</minOccurs>
+                <characterClass><value>abcdefghijkmnpqrstuvwxyz</value></characterClass>
+            </limit>
+            <limit>
+                <description>Uppercase</description>
+                <minOccurs>1</minOccurs>
+                <characterClass><value>ABCDEFGHJKLMNPQRSTUVWXYZ</value></characterClass>
+            </limit>
+            <limit>
+                <description>Digits</description>
+                <minOccurs>1</minOccurs>
+                <characterClass><value>23456789</value></characterClass>
+            </limit>
+            <limit>
+                <description>Special</description>
+                <minOccurs>1</minOccurs>
+                <characterClass><value>!#$%*+-=?@_</value></characterClass>
+            </limit>
+        </limitations>
+    </stringPolicy>
+</valuePolicy>
