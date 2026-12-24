@@ -10,3 +10,9 @@ seaborn
 ucimlrepo
 jupyter
 ipykernel
+torch>=2.16.0
+optuna>=5.1.0
+shap>=0.54.1
+lime>=0.2.0.1
+statsmodels>=0.15.0
+pytest>=9.2.0

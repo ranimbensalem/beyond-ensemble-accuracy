@@ -109,3 +109,58 @@ All wrapped in `Pipeline([SimpleImputer(median), StandardScaler, model])`.
 ### Experiment log
 
 See `D9/experiment_log.md` for a full record of run parameters and notes.
+
+---
+
+## D1 — Heart Disease (Comprehensive) (Maram, branch `feature/d1-ann-xai`)
+
+### Environment (tested with Python 3.12)
+
+```bash
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# macOS / Linux
+source .venv/bin/activate
+
+# Optional: install CPU-only PyTorch first to avoid downloading CUDA wheels
+pip install --extra-index-url https://download.pytorch.org/whl/cpu torch>=2.16.0
+
+pip install -r requirements.txt
+```
+
+Exact tested versions are locked in `D1/requirements-lock.txt`.
+
+### Get the dataset
+
+Download `heart_statlog_cleveland_hungary_final.csv` from Kaggle:
+<https://www.kaggle.com/datasets/sid321axn/heart-statlog-cleveland-hungary-final>
+
+Place the file at `D1/data/heart_statlog_cleveland_hungary_final.csv`.
+
+### Run Stage 0 (16 baseline models) & EDA
+
+```bash
+python D1/run_experiments.py
+python D1/analyse.py
+```
+
+Produces `results/D1.csv`, Stage 0 summaries in `results/D1_extended/`, and plots in `D1/figures/`.
+
+### Run Stage 1–3 (Enhanced PyTorch ANN, Nested CV Tuning, XAI & Verification)
+
+```bash
+# Stage 1: Smoke test (2 outer folds, 3 Optuna trials) & full 15-fold Nested CV
+python D1/run_ann_enhanced.py --smoke-test
+python D1/run_ann_enhanced.py --n-trials 15 --inner-splits 3
+
+# Stage 2: Smoke test & full 15-fold Explainable AI (SHAP, Permutation Importance, LIME)
+python D1/run_xai.py --smoke-test
+python D1/run_xai.py
+
+# Stage 3: Automated Verification Suite (V1–V9)
+pytest -v tests/test_verification.py
+python D1/verify_all.py
+```
+
+Extended CSV outputs are written to `results/D1_extended/`, plots to `D1/figures/`, and findings to `D1/ANN_XAI_findings.md`.
