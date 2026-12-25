@@ -1,0 +1,12 @@
+,0
+rows,1190.0
+positives,629.0
+negatives,561.0
+missing_cells,0.0
+duplicates,272.0
+rows_after_dedup,918.0
+pos_after,508.0
+neg_after,410.0
+minority_ratio_after,0.447
+zero_cholesterol,172.0
+zero_resting_bp,1.0

@@ -227,3 +227,6 @@ __marimo__/
 D*/data/*
 !D*/data/.gitkeep
 catboost_info/
+results/D1_extended/cache/
+results/D1_extended/smoke/
+D1/figures/smoke/

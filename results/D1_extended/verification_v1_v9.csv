@@ -1,0 +1,10 @@
+check,status,evidence
+V1: Leakage test,PASS,"pytest test_v1_no_index_or_duplicate_overlap & test_v1_pipeline_statistics_from_train_only passed (918 dedup rows, 0 train/test overlap, train-only imputer/scaler stats)."
+V2: Label-shuffle sanity,PASS,"pytest test_v2_label_shuffle_sanity passed (shuffled labels yield acc near majority rate ~0.55 and ROC-AUC ~0.50 across ANN, CB, RF, LGBM, XGB)."
+V3: Reproducibility,PASS,Uncached dual Optuna TPE match=True (inner_auc=0.914424); 15-fold dual fit max probability diff=0.00e+00.
+V4: Regression (16 models),PASS,"Row-by-row vs D1/reference_results.csv (256/256 rows, missing=0, extra=0, max_metric_diff=0.00e+00 <= 0.001)."
+V5: Nested-CV audit,PASS,"15 identical outer split hashes across all tuned models=True, inner_disjoint_verified=True, all 15 splits=True."
+V6: Independent metric check,PASS,"Manual NumPy accuracy, F1, ROC-AUC vs CSV for ['PyTorch ANN (Optuna TPE)', 'CatBoost (Optuna TPE)']: max_err=1.11e-16."
+V7: Fairness audit,PASS,"Equal budget=15 trials, inner_cv=StratifiedKFold(3, shuffle=True, seed=42), metric=roc_auc across 6 tuned configs."
+V8: XAI sanity,PASS,SHAP additivity max_err=1.33e-07 (<1e-3); noise perm_imp max|val|=0.0025 (<0.02).
+"V9: Pytest suite (V1,V2,V5,V8)",PASS,pytest -v tests/test_verification.py (5/5 tests passed).

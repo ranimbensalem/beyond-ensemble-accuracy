@@ -1,0 +1,14 @@
+feature_1,feature_2,spearman_r
+oldpeak,ST slope,0.5195461250935515
+exercise angina,ST slope,0.44818558133179764
+exercise angina,oldpeak,0.44480557585761804
+chest pain type,exercise angina,0.4375756278747701
+max heart rate,exercise angina,-0.39181863287948515
+max heart rate,ST slope,-0.37123807147337834
+chest pain type,max heart rate,-0.36587030473849197
+age,max heart rate,-0.3650250574335705
+chest pain type,ST slope,0.36067743112483824
+age,oldpeak,0.29825004963580803
+chest pain type,oldpeak,0.29499803431962524
+age,resting bp s,0.27939007645140107
+age,ST slope,0.2675893392820831
