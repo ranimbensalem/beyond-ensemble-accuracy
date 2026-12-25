@@ -125,7 +125,7 @@ def test_v5_nested_cv_audit():
     assert audit["outer_split_hash"] == hash_indices(tr0, te0)
 
     # Check full run param log if present
-    log_path = ROOT / "results" / "tuning_params_per_fold.csv"
+    log_path = ROOT / "results" / "D1_extended" / "tuning_params_per_fold.csv"
     if log_path.exists():
         df = pd.read_csv(log_path)
         assert df["inner_disjoint_verified"].all()

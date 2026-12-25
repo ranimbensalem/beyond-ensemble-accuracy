@@ -91,7 +91,7 @@ The complete study on D6 is in `D6/D6.ipynb`. The final ANN averages 20 networks
 
 ```
 src/            shared code: models, data loading, evaluation protocols
-D1/ ... D11/    one folder per dataset, with its notebook and a data/ folder
+D1/ ... D11/    one folder per dataset, with its notebook or scripts, and a data/ folder
 D1/figures/     figures for D1 (models, robustness and XAI)
 D6/results/     tuning, robustness, augmentation and XAI results for D6
 results/        results of the models on each dataset (CSV files and figures)
@@ -115,7 +115,7 @@ On macOS or Linux, activate the environment with `source .venv/bin/activate`.
 
 ## Running the experiments
 
-Open the notebook of a dataset (for example `D6/D6.ipynb`) and run all the cells from its own folder.
+D2, D4, D6, D8, D10 and D11 use notebooks: open the notebook (for example `D6/D6.ipynb`) and run all the cells from its own folder. D1 and D9 use Python scripts.
 
 - **D1:** the experiments are run with scripts, from the root of the repository:
 

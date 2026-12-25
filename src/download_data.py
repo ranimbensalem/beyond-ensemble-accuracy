@@ -25,7 +25,7 @@ def download_uci_datasets():
         from ucimlrepo import fetch_ucirepo
     except ImportError as exc:
         raise RuntimeError(
-            "The UCI repository importer is missing. Install requirements_iram.txt first."
+            "The UCI repository importer is missing. Install requirements.txt first."
         ) from exc
 
     for filename, dataset_id in UCI_DATASETS.items():
