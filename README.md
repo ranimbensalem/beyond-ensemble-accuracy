@@ -1,111 +1,123 @@
 # Beyond Ensemble Accuracy
 
-Reproduction and extension of Mahajan et al. (2024), *A comparative evaluation of machine learning ensemble approaches for disease prediction using multiple datasets*, Health and Technology 14:597-613.
+**Intelligent model selection, optimization and explainable classification for disease prediction**
 
-On each dataset we run the 15 ensemble models of the paper (bagging, boosting, stacking) and add an ANN.
+This project reproduces and extends the following paper:
 
-## Structure
+> Mahajan et al. (2024). *A comparative evaluation of machine learning ensemble approaches for disease prediction using multiple datasets*. Health and Technology, 14, 597-613. https://doi.org/10.1007/s12553-024-00835-w
 
-```
-src/
-  models.py      the 15 ensemble models + ANN (shared, same for everybody)
-  evaluate.py    protocols, metrics, save_results() (shared)
-D1/ D2/ D4/ D6/ D8/ D9/ D10/ D11/
-  data/          the dataset file (NOT pushed to Git)
-  Dx.ipynb       load, explore, run all models, compare with the paper
-results/
-  Dx.csv         the results of each dataset (D1.csv, D2.csv, ...)
-```
+The paper compares 15 ensemble models (bagging, boosting and stacking) on 16 medical datasets. We work on 8 of these datasets, check the published results with a stricter evaluation, and add an Artificial Neural Network (ANN).
 
-## Setup
+## Research questions
 
-```
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-```
+1. Can the published results be reproduced, and how much do they depend on the evaluation protocol?
+2. Is an ANN competitive with ensemble models on small medical datasets?
+3. Can tuning, network averaging and learning from an ensemble model improve the ANN?
+4. Are the models robust, do they generalize, and can their predictions be explained?
 
 ## Datasets
 
-| Folder | Dataset | Source |
+The data files are not stored in the repository. Download each file and put it in the `data/` folder of its dataset, with the file name given here.
+
+| Folder | Dataset | File name in `data/` | Source |
+|---|---|---|---|
+| D1 | Heart Disease (Comprehensive) | `heart_statlog_cleveland_hungary_final.csv` | [Kaggle](https://www.kaggle.com/datasets/sid321axn/heart-statlog-cleveland-hungary-final) |
+| D2 | Heart Disease (Cleveland), CSV version with 303 rows and a `target` column | `heart.csv` | [UCI (original data)](https://archive.ics.uci.edu/dataset/45/heart+disease) |
+| D4 | Heart Failure Clinical Records | `heart_failure_clinical_records_dataset.csv` | [UCI](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records) |
+| D6 | Indian Liver Patient (ILPD) | `ILPD.csv` | [UCI](https://archive.ics.uci.edu/dataset/225/ilpd+indian+liver+patient+dataset) |
+| D8 | Early Stage Diabetes Risk | `diabetes_data_upload.csv` | [UCI](https://archive.ics.uci.edu/dataset/529/early+stage+diabetes+risk+prediction+dataset) |
+| D9 | Pima Indians Diabetes | `diabetes.csv` | [Kaggle](https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database) |
+| D10 | Diabetes Dataset 2019 | `diabetes_dataset__2019.csv` | [Kaggle](https://www.kaggle.com/datasets/tigganeha4/diabetes-dataset-2019) |
+| D11 | Diabetic Retinopathy Debrecen | `messidor_features.arff` | [UCI](https://archive.ics.uci.edu/dataset/329/diabetic+retinopathy+debrecen) |
+
+## Models
+
+| Family | Models |
+|---|---|
+| Bagging | Classical Bagging, Decision Tree, Dagging, Random Forest, Extra Trees, Random Subspace |
+| Boosting | Classical Boosting, AdaBoost, CatBoost, XGBoost, LightGBM, LogitBoost |
+| Stacking | Classical, Two-Level and Multi-Level Stacking |
+| Our extension | ANN (multi-layer perceptron) |
+
+## Evaluation
+
+| | Strict protocol (ours) | Paper-like protocol |
 |---|---|---|
-| D1 | Heart Disease (Comprehensive) | https://www.kaggle.com/datasets/sid321axn/heart-statlog-cleveland-hungary-final |
-| D2 | Heart Disease (Cleveland) | https://archive.ics.uci.edu/dataset/45/heart+disease |
-| D4 | Heart Failure Clinical Records | https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records |
-| D6 | Indian Liver Patient (ILPD) | https://archive.ics.uci.edu/dataset/225/ilpd+indian+liver+patient+dataset |
-| D8 | Early Stage Diabetes Risk | https://archive.ics.uci.edu/dataset/529/early+stage+diabetes+risk+prediction+dataset |
-| D9 | Pima Indians Diabetes | https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database |
-| D10 | Diabetes Dataset 2019 | https://www.kaggle.com/datasets/tigganeha4/diabetes-dataset-2019 |
-| D11 | Diabetic Retinopathy Debrecen | https://archive.ics.uci.edu/dataset/329/diabetic+retinopathy+debrecen |
+| Duplicate rows | Removed before splitting | Kept |
+| Imputation and scaling | Learned on the training part only | Learned on the whole dataset |
+| Test | 5-fold cross-validation repeated 3 times (15 tests) | One 80/20 split |
 
-Put the downloaded file in the `data/` folder of the dataset.
+The strict protocol avoids data leakage. Comparing the two protocols shows how much the evaluation method changes the scores.
 
----
+Metrics: accuracy, precision, recall, F1-score, ROC-AUC, PR-AUC and training time. ROC-AUC is the main metric because the classes are not balanced.
 
-## D9 — Pima Indians Diabetes (Houssem Chammem, branch `houssem-chammem`)
+## Results
 
-### Install
+Mean ROC-AUC with the strict protocol, before any tuning of the ANN:
 
-```bash
+| Dataset | Best ensemble | ROC-AUC | ANN ROC-AUC |
+|---|---|---|---|
+| D2 | Multi-Level Stacking | 0.916 | 0.877 |
+| D4 | CatBoost | 0.913 | 0.838 |
+| D6 | Multi-Level Stacking | 0.751 | 0.615 |
+| D8 | CatBoost | 0.977 | 0.889 |
+| D9 | CatBoost | 0.837 | 0.832 |
+
+All 15 ensembles were compared on D2, D4, D6 and D8, and 4 on D9. On D10 and D11, CatBoost and LogitBoost were evaluated. CatBoost was the better of the two, with a ROC-AUC of 0.874 on D10 and 0.768 on D11.
+
+### Improving the ANN
+
+On D8, training without early stopping and averaging 10 networks raises the ROC-AUC of the ANN from 0.889 to 0.957.
+
+The complete study on D6 is in `D6/D6.ipynb`. The final ANN averages 20 networks built from the 5 best settings, and also learns from the probabilities of an Extra Trees model. All choices are made with nested cross-validation, on the training patients only.
+
+| Step (D6) | ROC-AUC |
+|---|---|
+| First ANN | 0.615 |
+| + log transform of skewed features | 0.698 |
+| + tuning, no early stopping | 0.740 |
+| + average of 10 networks | 0.748 |
+| + Extra Trees teacher, 5 best settings | **0.749** |
+
+- **Comparison:** the final ANN has the highest ROC-AUC of the tuned models. It is level with the best ensemble, Multi-Level Stacking (0.751), and the difference is not statistically significant.
+- **Generalization:** on 15 new test splits it reaches 0.745, against 0.739 for Multi-Level Stacking and 0.747 for Logistic Regression.
+- **Robustness:** the models are tested with noisy values, missing values and fewer training patients.
+- **Explainability:** SHAP values and permutation importance are compared between the ANN, Extra Trees and Logistic Regression. For the ANN, the features with the highest SHAP importance are direct bilirubin, SGPT and albumin.
+
+## Repository structure
+
+```
+src/            shared code: models, data loading, evaluation protocols
+D1/ ... D11/    one folder per dataset, with its notebook and a data/ folder
+D6/results/     tuning, robustness, augmentation and XAI results for D6
+results/        results of the models on each dataset (CSV files and figures)
+```
+
+Each results file has one row per model and test split.
+
+## Installation
+
+Python 3.12 was used.
+
+```
 python -m venv .venv
-# Windows
 .venv\Scripts\activate
-# macOS / Linux
-source .venv/bin/activate
-
 pip install -r requirements.txt
 ```
 
-### Get the dataset
+On macOS or Linux, activate the environment with `source .venv/bin/activate`.
 
-Download `diabetes.csv` from Kaggle:
-<https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database>
+## Running the experiments
 
-Place the file at `D9/data/diabetes.csv`.
+Open the notebook of a dataset (for example `D6/D6.ipynb`) and run all the cells from its own folder.
 
-### Run experiments
+- **D6:** Part 2 reads the saved results by default. Set `RUN_AGAIN = True` to compute them again (more than 30 minutes).
+- **D8:** `D8.ipynb` contains the data exploration and the first ensemble models. `D8_ann_xai.ipynb` contains the comparison of the 16 models, the ANN and the explainability analysis. The last part of this notebook also needs `diabetes_data_upload.csv` in a `data/raw/` folder at the root of the repository.
+- **D9:** the experiments are run with scripts, from the root of the repository:
 
-```bash
-# From the repo root:
-python D9/run_experiments.py
 ```
-
-This produces `results/D9.csv` (columns: dataset, model, family,
-protocol, split, accuracy, precision, recall, f1, roc_auc, pr_auc, fit_time,
-train_accuracy).
-
-### Generate analysis plots and gap table
-
-```bash
+python D9/run_experiments.py
 python D9/analysis.py
 ```
 
-Outputs written to `results/`:
-- `D9_mlp_vs_best_ensemble.png` — MLP vs best ensemble on accuracy and F1
-- `D9_training_time.png` — mean training time per model
-- `D9_paper_gap.csv` — gap vs Table 3 of Mahajan et al. (2024)
-
-Also writes `D9/D9_interpretation.txt` with observations.
-
-### Preprocessing notes (D9 known issue)
-
-Columns `Glucose`, `BloodPressure`, `SkinThickness`, `Insulin`, and `BMI`
-contain zeros that are biologically impossible in a living adult; these are
-hidden missing values.  `D9/load_dataset.py` converts them to `NaN` before
-any train/test split.  Exact duplicate rows are removed at load time (strict
-protocol only).  Imputation (median) is performed inside the pipeline on
-training data only — no information leaks across the CV fold boundary.
-
-### Models added (Houssem Chammem)
-
-| Name | Family | Key parameters |
-|------|--------|----------------|
-| XGBoost | Boosting | 300 trees, max_depth=3, learning_rate=0.1, seed=42 |
-| LightGBM | Boosting | 300 trees, learning_rate=0.05, seed=42 |
-| ANN (MLP) | ANN | hidden=(64,32), alpha=1e-3, early_stopping=True, seed=42 |
-
-All wrapped in `Pipeline([SimpleImputer(median), StandardScaler, model])`.
-
-### Experiment log
-
-See `D9/experiment_log.md` for a full record of run parameters and notes.
+All experiments use the random seed 42, unless a new set of test splits is needed.
