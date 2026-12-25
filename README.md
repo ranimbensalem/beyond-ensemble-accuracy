@@ -4,7 +4,7 @@
 
 This project reproduces and extends the following paper:
 
-> Mahajan et al. (2024). *A comparative evaluation of machine learning ensemble approaches for disease prediction using multiple datasets*. Health and Technology, 14, 597-613. https://doi.org/10.1007/s12553-024-00835-w
+> Mahajan et al. (2024). *A comparative evaluation of machine learning ensemble approaches for disease prediction using multiple datasets*. Health and Technology, 14, 597-613.
 
 The paper compares 15 ensemble models (bagging, boosting and stacking) on 16 medical datasets. We work on 8 of these datasets, check the published results with a stricter evaluation, and add an Artificial Neural Network (ANN).
 
