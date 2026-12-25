@@ -1,0 +1,5 @@
+model,strict_with_duplicates,strict_deduplicated,dup_effect_pts
+Decision Tree,0.8857,0.7861,10.0
+Random Forest,0.9294,0.8671,6.2
+LightGBM,0.9258,0.8526,7.3
+Extra Trees,0.9275,0.8649,6.3

@@ -1,0 +1,10 @@
+pair,spearman_rho,spearman_p,kendall_tau,kendall_p,top3_overlap,top5_overlap,top3_a,top3_b
+Enhanced ANN (SHAP) vs CatBoost (SHAP),0.9930069930069931,1.301673056063441e-10,0.9696969696969696,5.010421677088344e-08,1.0,0.8,"ST slope, chest pain type, exercise angina","ST slope, chest pain type, exercise angina"
+Enhanced ANN (SHAP) vs Random Forest (SHAP),0.9090909090909092,4.191044653034231e-05,0.8181818181818181,4.4129288920955584e-05,1.0,0.6,"ST slope, chest pain type, exercise angina","ST slope, chest pain type, exercise angina"
+CatBoost (SHAP) vs Random Forest (SHAP),0.9300699300699302,1.1702227928659685e-05,0.8484848484848484,1.6342325370103148e-05,1.0,0.8,"ST slope, chest pain type, exercise angina","ST slope, chest pain type, exercise angina"
+Enhanced ANN (Perm) vs CatBoost (Perm),0.9160839160839163,2.8428045348547132e-05,0.7878787878787877,0.00010742344075677409,0.6666666666666666,1.0,"ST slope, cholesterol_missing, chest pain type","ST slope, chest pain type, sex"
+Enhanced ANN (Perm) vs Random Forest (Perm),0.9020979020979022,5.9978574465376914e-05,0.7575757575757575,0.00024002425044091711,0.6666666666666666,1.0,"ST slope, cholesterol_missing, chest pain type","ST slope, chest pain type, sex"
+CatBoost (Perm) vs Random Forest (Perm),0.9510489510489512,2.0384246324655774e-06,0.8484848484848484,1.6342325370103148e-05,1.0,1.0,"ST slope, chest pain type, sex","ST slope, chest pain type, sex"
+Enhanced ANN (SHAP) vs Enhanced ANN (Perm),0.9230769230769231,1.8621951098680993e-05,0.8181818181818181,4.4129288920955584e-05,0.6666666666666666,0.8,"ST slope, chest pain type, exercise angina","ST slope, cholesterol_missing, chest pain type"
+CatBoost (SHAP) vs CatBoost (Perm),0.8811188811188813,0.00015267406467669862,0.7575757575757575,0.00024002425044091711,0.6666666666666666,0.8,"ST slope, chest pain type, exercise angina","ST slope, chest pain type, sex"
+Random Forest (SHAP) vs Random Forest (Perm),0.8601398601398602,0.000331668339126921,0.6969696969696969,0.0009744810873283095,0.6666666666666666,0.6,"ST slope, chest pain type, exercise angina","ST slope, chest pain type, sex"

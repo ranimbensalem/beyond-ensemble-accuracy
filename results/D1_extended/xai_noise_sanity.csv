@@ -1,0 +1,4 @@
+model,noise_perm_importance,max_real_feature_importance,abs_noise_lt_0_02
+Enhanced ANN,-0.0009624581539933952,0.04922285987565752,True
+CatBoost,-0.00026303204208506515,0.08703371592539462,True
+Random Forest,-0.0025227164036346617,0.08552725968436152,True

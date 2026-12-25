@@ -57,15 +57,18 @@ Mean ROC-AUC with the strict protocol, before any tuning of the ANN:
 
 | Dataset | Best ensemble | ROC-AUC | ANN ROC-AUC |
 |---|---|---|---|
+| D1 | CatBoost | 0.933 | 0.899 |
 | D2 | Multi-Level Stacking | 0.916 | 0.877 |
 | D4 | CatBoost | 0.913 | 0.838 |
 | D6 | Multi-Level Stacking | 0.751 | 0.615 |
 | D8 | CatBoost | 0.977 | 0.889 |
 | D9 | CatBoost | 0.837 | 0.832 |
 
-All 15 ensembles were compared on D2, D4, D6 and D8, and 4 on D9. On D10 and D11, CatBoost and LogitBoost were evaluated. CatBoost was the better of the two, with a ROC-AUC of 0.874 on D10 and 0.768 on D11.
+All 15 ensembles were compared on D1, D2, D4, D6 and D8, and 4 on D9. On D10 and D11, CatBoost and LogitBoost were evaluated. CatBoost was the better of the two, with a ROC-AUC of 0.874 on D10 and 0.768 on D11.
 
 ### Improving the ANN
+
+On D1, a PyTorch ANN with tuning and an average of 5 networks raises the ROC-AUC from 0.899 to 0.923, close to CatBoost (0.933). Its SHAP explanations agree strongly with those of CatBoost: both rank ST slope, chest pain type and exercise angina first. The complete study is in `D1/ANN_XAI_findings.md`.
 
 On D8, training without early stopping and averaging 10 networks raises the ROC-AUC of the ANN from 0.889 to 0.957.
 
@@ -89,8 +92,11 @@ The complete study on D6 is in `D6/D6.ipynb`. The final ANN averages 20 networks
 ```
 src/            shared code: models, data loading, evaluation protocols
 D1/ ... D11/    one folder per dataset, with its notebook and a data/ folder
+D1/figures/     figures for D1 (models, robustness and XAI)
 D6/results/     tuning, robustness, augmentation and XAI results for D6
 results/        results of the models on each dataset (CSV files and figures)
+results/D1_extended/   tuning, statistics, robustness and XAI results for D1
+tests/          automatic checks of the D1 study (data leakage, tuning and XAI)
 ```
 
 Each results file has one row per model and test split.
@@ -110,6 +116,16 @@ On macOS or Linux, activate the environment with `source .venv/bin/activate`.
 ## Running the experiments
 
 Open the notebook of a dataset (for example `D6/D6.ipynb`) and run all the cells from its own folder.
+
+- **D1:** the experiments are run with scripts, from the root of the repository:
+
+```
+python D1/run_experiments.py
+python D1/analyse.py
+python D1/run_ann_enhanced.py
+python D1/run_xai.py
+pytest tests/test_verification.py
+```
 
 - **D6:** Part 2 reads the saved results by default. Set `RUN_AGAIN = True` to compute them again (more than 30 minutes).
 - **D8:** `D8.ipynb` contains the data exploration and the first ensemble models. `D8_ann_xai.ipynb` contains the comparison of the 16 models, the ANN and the explainability analysis. The last part of this notebook also needs `diabetes_data_upload.csv` in a `data/raw/` folder at the root of the repository.
