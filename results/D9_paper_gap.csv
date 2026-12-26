@@ -1,6 +1,6 @@
 model,protocol,mean_acc,std_acc,mean_f1,mean_roc,paper_ref_acc,gap_vs_paper
-ANN (MLP),paperlike,0.7532,,0.7481,0.8359,0.755,-0.0018
-ANN (MLP),strict,0.7504,0.0288,0.7359,0.8321,0.755,-0.0046
+ANN (MLP),paperlike,0.7338,,0.7332,0.8228,0.755,-0.0212
+ANN (MLP),strict,0.7604,0.0239,0.7555,0.8319,0.755,0.0054
 CatBoost,paperlike,0.7273,,0.7247,0.8198,0.755,-0.0277
 CatBoost,strict,0.7643,0.0314,0.7604,0.837,0.755,0.0093
 LightGBM,paperlike,0.7143,,0.7116,0.8124,0.755,-0.0407
