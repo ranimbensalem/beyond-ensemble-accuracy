@@ -63,14 +63,31 @@ Mean ROC-AUC with the strict protocol, before any tuning of the ANN:
 | D6 | Multi-Level Stacking | 0.751 | 0.615 |
 | D8 | CatBoost | 0.977 | 0.889 |
 | D9 | CatBoost | 0.837 | 0.832 |
+| D10 | Classical Stacking | 0.912 | 0.662 |
+| D11 | Multi-Level Stacking | 0.811 | 0.731 |
 
-All 15 ensembles were compared on D1, D2, D4, D6 and D8, and 4 on D9. On D10 and D11, CatBoost and LogitBoost were evaluated. CatBoost was the better of the two, with a ROC-AUC of 0.874 on D10 and 0.768 on D11.
+All 15 ensembles were compared on every dataset except D9, where 4 were compared. The D10 file contains 238 patients written four times, so the D10 scores use one row per patient. With only the exact duplicates removed (319 rows), the best ensemble reaches 0.880 and the ANN 0.593 (`results/D10.csv`). Details are in `docs/week12/d10_four_copies.md`.
 
 ### Improving the ANN
 
-On D1, a PyTorch ANN with tuning and an average of 5 networks raises the ROC-AUC from 0.899 to 0.923, close to CatBoost (0.933). Its SHAP explanations agree strongly with those of CatBoost: both rank ST slope, chest pain type and exercise angina first. The complete study is in `D1/ANN_XAI_findings.md`.
+The ANN was improved on D1, D4, D6, D8, D10 and D11. Mean ROC-AUC on the same 15 tests:
 
-On D8, training without early stopping and averaging 10 networks raises the ROC-AUC of the ANN from 0.889 to 0.957.
+| Dataset | First ANN | Improved ANN | Gain | Best ensemble |
+|---|---|---|---|---|
+| D1 | 0.899 | **0.923** | +0.024 | 0.933 (CatBoost) |
+| D4 | 0.838 | **0.917** | +0.079 | 0.913 (CatBoost) |
+| D6 | 0.615 | **0.749** | +0.134 | 0.751 (Multi-Level Stacking) |
+| D8 | 0.889 | **0.957** | +0.068 | 0.977 (CatBoost) |
+| D10 | 0.662 | **0.890** | +0.228 | 0.912 (Classical Stacking) |
+| D11 | 0.731 | **0.783** | +0.052 | 0.811 (Multi-Level Stacking) |
+
+- **D1:** PyTorch network with tuning, handling of missing cholesterol values, and an average of 5 networks. Its SHAP explanations agree strongly with those of CatBoost: both rank ST slope, chest pain type and exercise angina first. The complete study is in `D1/ANN_XAI_findings.md`.
+- **D4:** each feature is cut into intervals and weighted, and 10 networks are averaged. The result is level with CatBoost, the difference is not significant. The study is in `D4/D4_week13.ipynb`.
+- **D6:** log transform, tuning, and an average of 20 networks that also learn from an Extra Trees model (details below).
+- **D8:** training without early stopping, and an average of 10 networks.
+- **D10 and D11:** training without early stopping. Tuning with Optuna reaches 0.896 on D10 and 0.805 on D11, measured on 10 tests. The study is summarized in `docs/week12/results_summary.md`.
+
+#### D6 in detail
 
 The complete study on D6 is in `D6/D6.ipynb`. The final ANN averages 20 networks built from the 5 best settings, and also learns from the probabilities of an Extra Trees model. All choices are made with nested cross-validation, on the training patients only.
 
@@ -96,6 +113,11 @@ D1/figures/     figures for D1 (models, robustness and XAI)
 D6/results/     tuning, robustness, augmentation and XAI results for D6
 results/        results of the models on each dataset (CSV files and figures)
 results/D1_extended/   tuning, statistics, robustness and XAI results for D1
+week12/         D10 and D11 study: duplicates, tuning, robustness, improvements and XAI
+results/week12/ results and figures of this study
+D4/week12_results/   ANN comparison, tuning, robustness and XAI results for D4
+configs/        settings of the D10 and D11 study
+docs/           notes on the limits, the D10 copies and the D10/D11 results
 tests/          automatic checks of the D1 study (data leakage, tuning and XAI)
 ```
 
@@ -134,6 +156,12 @@ pytest tests/test_verification.py
 ```
 python D9/run_experiments.py
 python D9/analysis.py
+```
+
+- **D10 and D11:** the notebooks run the 16 models. The complete study is run with one command, from the root of the repository:
+
+```
+python -m week12.run_all
 ```
 
 All experiments use the random seed 42, unless a new set of test splits is needed.
