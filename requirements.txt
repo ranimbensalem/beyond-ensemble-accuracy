@@ -7,3 +7,6 @@ lightgbm
 catboost
 matplotlib
 jupyter
+optuna
+shap
+lime

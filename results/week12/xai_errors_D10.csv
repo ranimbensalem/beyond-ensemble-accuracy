@@ -1,0 +1,239 @@
+Age,Gender,Family_Diabetes,highBP,PhysicallyActive,BMI,Smoking,Alcohol,Sleep,SoundSleep,RegularMedicine,JunkFood,Stress,BPLevel,Pregancies,Pdiabetes,UriationFreq,dataset,true,probability,predicted
+50-59,male,no,yes,one hr or more,39.0,no,no,8,6,no,occasionally,sometimes,high,0.0,0,not much,D10,0,0.21068674098683385,0
+50-59,male,no,yes,less than half an hr,28.0,no,no,8,6,yes,very often,sometimes,normal,0.0,0,not much,D10,0,0.5091574455900801,1
+40-49,male,no,no,one hr or more,24.0,no,no,6,6,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.03178321348926008,0
+50-59,male,no,no,one hr or more,23.0,no,no,8,6,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.08914246190281364,0
+40-49,male,no,no,less than half an hr,27.0,no,no,8,8,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.06538958634880285,0
+40-49,male,no,yes,none,21.0,no,yes,10,10,no,occasionally,sometimes,high,0.0,0,not much,D10,1,0.14089831235775147,0
+less than 40,male,no,no,one hr or more,24.0,no,no,8,8,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.018297550869251347,0
+less than 40,male,no,no,less than half an hr,20.0,no,no,7,7,yes,occasionally,sometimes,low,0.0,0,not much,D10,0,0.3130996834031108,0
+40-49,male,yes,no,one hr or more,23.0,no,no,7,7,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.13961738764197404,0
+less than 40,male,no,no,more than half an hr,20.0,no,no,8,8,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.03514254083568268,0
+less than 40,male,no,no,none,20.0,no,no,7,7,no,occasionally,not at all,normal,0.0,0,not much,D10,0,0.024277655083697402,0
+40-49,male,no,no,less than half an hr,26.0,yes,no,8,7,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.07404970172207809,0
+less than 40,female,no,no,less than half an hr,21.0,no,no,6,6,no,occasionally,sometimes,normal,1.0,0,not much,D10,0,0.011825603462281627,0
+less than 40,female,no,no,one hr or more,22.0,no,no,8,7,no,occasionally,very often,normal,2.0,0,not much,D10,0,0.016330594610003142,0
+less than 40,male,no,no,one hr or more,15.0,no,no,7,7,no,occasionally,very often,normal,0.0,0,not much,D10,0,0.015501861994231439,0
+40-49,female,yes,no,none,34.0,no,no,6,6,no,occasionally,sometimes,normal,3.0,0,not much,D10,0,0.1796771087527639,0
+50-59,male,yes,no,more than half an hr,22.0,no,no,7,6,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.09956632064221749,0
+less than 40,female,no,no,more than half an hr,24.0,no,no,6,6,no,occasionally,sometimes,normal,2.0,0,quite often,D10,0,0.02629446359006477,0
+40-49,male,yes,no,one hr or more,24.0,no,no,11,11,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.23053303332056213,0
+less than 40,male,yes,no,one hr or more,22.0,no,no,8,6,no,often,not at all,normal,0.0,0,not much,D10,0,0.17896893288949156,0
+less than 40,male,yes,no,one hr or more,30.0,no,yes,9,8,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.03342225680462516,0
+less than 40,female,yes,no,one hr or more,24.0,no,no,4,4,yes,often,always,normal,3.0,0,quite often,D10,1,0.8348070017372741,1
+less than 40,female,yes,no,one hr or more,24.0,no,no,4,4,yes,often,always,normal,3.0,0,not much,D10,1,0.851741018031809,1
+less than 40,female,no,no,one hr or more,20.0,no,no,9,9,no,occasionally,sometimes,normal,2.0,0,not much,D10,0,0.02329089727643614,0
+less than 40,male,yes,no,more than half an hr,24.0,yes,no,8,8,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.027781301565684778,0
+less than 40,female,no,no,more than half an hr,21.0,no,no,7,7,no,often,not at all,normal,0.0,0,not much,D10,0,0.01235996685005696,0
+less than 40,female,no,no,one hr or more,20.0,no,no,6,6,no,very often,not at all,normal,0.0,0,not much,D10,0,0.01583223212784676,0
+50-59,male,no,no,one hr or more,27.0,no,no,7,7,no,very often,not at all,normal,0.0,0,not much,D10,0,0.08566330834612486,0
+40-49,male,yes,no,none,29.0,no,no,6,6,no,occasionally,not at all,normal,0.0,0,not much,D10,0,0.20358740709850398,0
+60 or older,female,no,no,none,18.0,no,no,6,6,yes,occasionally,sometimes,normal,3.0,0,quite often,D10,1,0.5279469002521229,1
+less than 40,female,no,no,one hr or more,32.0,no,no,8,8,yes,occasionally,sometimes,normal,3.0,0,not much,D10,0,0.351991571276512,0
+40-49,female,no,no,one hr or more,21.0,no,no,7,7,no,occasionally,sometimes,normal,3.0,0,quite often,D10,0,0.06571578231291955,0
+60 or older,male,no,yes,none,26.0,no,no,4,4,yes,occasionally,not at all,high,0.0,0,not much,D10,1,0.39184720321300526,0
+60 or older,female,yes,no,more than half an hr,31.0,no,no,8,7,yes,occasionally,not at all,normal,3.0,0,not much,D10,1,0.7412566956089552,1
+60 or older,female,yes,no,none,26.0,no,no,7,7,no,occasionally,sometimes,normal,3.0,0,not much,D10,0,0.4573782597006152,0
+60 or older,male,yes,no,none,21.0,no,no,8,8,yes,occasionally,not at all,normal,0.0,0,not much,D10,1,0.8064912570840845,1
+40-49,female,yes,no,more than half an hr,28.0,no,no,8,6,yes,occasionally,always,normal,2.0,0,not much,D10,1,0.42910411842916457,0
+50-59,male,no,yes,one hr or more,24.0,no,no,8,8,yes,occasionally,sometimes,high,0.0,0,not much,D10,1,0.6472770154703553,1
+40-49,male,no,yes,more than half an hr,27.0,no,no,8,8,yes,occasionally,not at all,high,0.0,0,not much,D10,1,0.7441364425504096,1
+40-49,male,no,no,more than half an hr,21.0,no,no,6,6,yes,occasionally,sometimes,normal,0.0,0,not much,D10,1,0.2544265826654632,0
+60 or older,male,no,no,none,27.0,no,no,6,6,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.5339564623570408,1
+60 or older,male,no,no,none,24.0,no,no,6,6,no,occasionally,sometimes,normal,0.0,0,not much,D10,1,0.08127137351784804,0
+less than 40,male,yes,no,more than half an hr,36.0,no,no,6,4,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.02416287731633697,0
+less than 40,male,yes,no,less than half an hr,21.0,no,no,6,6,no,occasionally,not at all,normal,0.0,0,not much,D10,0,0.021619371128130265,0
+40-49,male,yes,no,less than half an hr,22.0,no,no,6,6,yes,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.6257979950701558,1
+40-49,male,yes,no,less than half an hr,21.0,no,no,6,6,no,occasionally,sometimes,low,0.0,0,not much,D10,0,0.09639345290640827,0
+50-59,male,yes,no,one hr or more,38.0,no,yes,8,6,yes,occasionally,very often,normal,0.0,0,not much,D10,1,0.6979650571735644,1
+50-59,female,yes,yes,more than half an hr,40.0,no,no,9,5,yes,very often,sometimes,high,2.0,yes,not much,D10,1,0.6628944809452989,1
+60 or older,male,yes,no,none,35.0,no,no,5,5,no,occasionally,sometimes,high,0.0,0,quite often,D10,1,0.40437759395227185,0
+60 or older,female,yes,yes,none,24.0,no,no,4,4,yes,occasionally,always,high,3.0,0,quite often,D10,1,0.905311184081204,1
+60 or older,male,no,no,none,18.0,no,no,5,5,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.31412610709351846,0
+40-49,male,no,no,more than half an hr,23.0,no,no,7,4,no,often,sometimes,normal,2.0,0,not much,D10,0,0.0393439453970349,0
+60 or older,male,no,yes,less than half an hr,19.0,no,yes,6,6,yes,often,sometimes,high,1.0,0,not much,D10,0,0.4588229868011282,0
+less than 40,male,no,no,more than half an hr,26.0,yes,yes,8,6,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.026635292785272678,0
+less than 40,male,no,no,more than half an hr,30.0,yes,yes,5,5,yes,often,not at all,normal,1.0,0,not much,D10,0,0.4067925657423074,0
+60 or older,female,no,yes,less than half an hr,27.0,no,no,6,6,yes,occasionally,always,high,0.0,0,quite often,D10,1,0.7494038499180115,1
+less than 40,male,no,no,none,18.0,yes,yes,7,6,no,occasionally,very often,normal,0.0,0,not much,D10,0,0.018562643414288697,0
+less than 40,male,no,no,less than half an hr,29.0,yes,yes,6,5,yes,often,very often,normal,0.0,0,not much,D10,0,0.21368156877355063,0
+50-59,male,no,yes,less than half an hr,19.0,no,yes,6,6,yes,occasionally,very often,high,0.0,0,not much,D10,0,0.2888075684155056,0
+50-59,female,yes,no,none,21.0,no,no,8,8,yes,occasionally,very often,normal,0.0,0,quite often,D10,1,0.3925140946730419,0
+less than 40,male,no,no,none,24.0,no,no,10,10,no,occasionally,not at all,normal,0.0,0,not much,D10,0,0.08437020638245823,0
+60 or older,male,no,no,none,31.0,no,no,6,6,no,occasionally,very often,normal,0.0,0,not much,D10,0,0.3828405591648821,0
+less than 40,male,yes,no,more than half an hr,22.0,no,no,8,8,no,occasionally,very often,normal,0.0,0,not much,D10,0,0.06600441589361795,0
+less than 40,male,yes,no,none,19.0,no,yes,8,8,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.04891056863259238,0
+50-59,male,no,no,one hr or more,27.0,no,no,6,4,no,occasionally,very often,normal,0.0,0,not much,D10,0,0.024131657516182924,0
+40-49,male,yes,yes,less than half an hr,26.0,no,no,10,6,yes,occasionally,very often,high,0.0,0,quite often,D10,1,0.5705262090377283,1
+50-59,female,yes,no,none,21.0,no,no,8,5,yes,occasionally,sometimes,normal,0.0,0,not much,D10,1,0.5428566362105097,1
+60 or older,male,yes,no,one hr or more,26.0,no,no,6,5,yes,occasionally,not at all,normal,0.0,0,not much,D10,1,0.7727436420434047,1
+50-59,male,yes,no,one hr or more,23.0,yes,yes,5,4,yes,occasionally,very often,normal,0.0,0,not much,D10,1,0.6436486244296283,1
+less than 40,male,yes,yes,one hr or more,26.0,yes,yes,5,4,yes,often,not at all,high,0.0,0,not much,D10,1,0.6388857193668764,1
+60 or older,female,yes,yes,less than half an hr,18.0,no,no,4,3,yes,occasionally,sometimes,high,0.0,0,not much,D10,1,0.49259108024284626,0
+60 or older,female,yes,yes,less than half an hr,19.0,no,no,9,9,yes,occasionally,always,high,4.0,0,quite often,D10,1,0.9423314022201892,1
+50-59,male,yes,no,none,24.0,no,yes,7,7,no,occasionally,always,normal,0.0,0,not much,D10,0,0.12021902480544927,0
+60 or older,female,yes,yes,less than half an hr,33.0,no,no,6,5,yes,occasionally,sometimes,high,2.0,0,not much,D10,1,0.9158900224549559,1
+50-59,male,yes,yes,none,31.0,no,yes,7,6,yes,occasionally,always,high,0.0,0,not much,D10,1,0.6650443648088439,1
+40-49,female,no,no,none,23.0,no,no,7,7,no,often,very often,normal,1.0,0,not much,D10,0,0.09618219044124152,0
+50-59,male,yes,no,less than half an hr,23.0,no,no,7,7,yes,occasionally,sometimes,normal,0.0,0,not much,D10,1,0.34462075024620964,0
+50-59,female,no,yes,none,20.0,no,no,7,4,yes,occasionally,sometimes,high,1.0,0,not much,D10,1,0.33023725027787765,0
+50-59,male,no,no,more than half an hr,28.0,no,yes,7,4,no,occasionally,sometimes,high,0.0,0,not much,D10,0,0.03521585525380493,0
+60 or older,male,yes,yes,less than half an hr,26.0,no,yes,6,6,yes,occasionally,not at all,high,0.0,0,not much,D10,0,0.8839088410248097,1
+less than 40,male,no,no,one hr or more,24.0,no,no,7,7,no,often,sometimes,normal,0.0,0,not much,D10,0,0.013444329046646379,0
+60 or older,male,no,no,more than half an hr,24.0,no,no,7,7,no,occasionally,sometimes,normal,0.0,0,quite often,D10,1,0.29195055750520704,0
+less than 40,female,no,no,less than half an hr,17.0,no,no,4,4,no,occasionally,sometimes,normal,0.0,0,quite often,D10,0,0.009607672871930784,0
+less than 40,male,no,no,less than half an hr,28.0,yes,yes,4,4,no,occasionally,very often,normal,0.0,0,not much,D10,0,0.018753385783578613,0
+less than 40,male,no,no,less than half an hr,23.0,yes,no,6,3,no,occasionally,very often,normal,0.0,0,not much,D10,0,0.011092808752270398,0
+less than 40,male,no,no,less than half an hr,24.0,no,no,6,6,no,occasionally,not at all,normal,0.0,0,not much,D10,0,0.014231096327573998,0
+less than 40,female,no,no,less than half an hr,19.0,no,no,7,3,yes,occasionally,sometimes,normal,1.0,0,not much,D10,0,0.15607508906424983,0
+60 or older,male,no,yes,less than half an hr,15.0,no,no,4,4,yes,occasionally,very often,high,0.0,0,quite often,D10,0,0.6843694716763987,1
+less than 40,male,no,no,less than half an hr,22.0,no,no,6,2,no,often,not at all,normal,0.0,0,quite often,D10,0,0.01435643267149503,0
+less than 40,male,yes,no,more than half an hr,23.0,no,no,7,3,no,occasionally,sometimes,high,0.0,0,not much,D10,0,0.04161883291508706,0
+less than 40,male,no,no,one hr or more,18.0,no,no,8,4,no,occasionally,sometimes,normal,0.0,0,quite often,D10,0,0.016885574300933615,0
+less than 40,male,no,no,more than half an hr,21.0,no,no,5,5,no,very often,sometimes,normal,0.0,0,not much,D10,0,0.027987034393772908,0
+less than 40,male,no,no,one hr or more,21.0,no,no,7,6,yes,often,very often,normal,0.0,0,not much,D10,0,0.23781511542090655,0
+less than 40,male,yes,no,one hr or more,21.0,no,no,9,6,no,very often,sometimes,normal,0.0,0,not much,D10,0,0.06991851371799523,0
+less than 40,male,no,no,one hr or more,22.0,no,no,5,2,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.01740173437733363,0
+less than 40,male,no,no,one hr or more,25.0,no,no,6,6,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.011223304392403327,0
+50-59,male,no,yes,less than half an hr,20.0,yes,yes,6,6,no,occasionally,very often,high,0.0,0,quite often,D10,0,0.07894913689097173,0
+less than 40,male,no,no,more than half an hr,24.0,no,no,8,5,no,often,not at all,normal,0.0,0,not much,D10,0,0.02645866068230921,0
+less than 40,female,no,no,less than half an hr,21.0,no,no,8,8,no,occasionally,sometimes,normal,0.0,0,quite often,D10,0,0.016214067926194776,0
+50-59,male,no,no,less than half an hr,26.0,no,no,6,6,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.03463011149251642,0
+50-59,female,no,no,less than half an hr,27.0,no,no,8,6,no,occasionally,sometimes,low,1.0,0,not much,D10,0,0.04587002508305833,0
+less than 40,female,no,no,one hr or more,26.0,no,no,8,6,no,occasionally,sometimes,low,0.0,0,not much,D10,0,0.015087165866027897,0
+less than 40,male,no,yes,less than half an hr,24.0,no,no,8,8,no,occasionally,very often,normal,0.0,0,not much,D10,0,0.04503794351215164,0
+less than 40,female,no,no,less than half an hr,21.0,no,no,8,8,no,occasionally,not at all,normal,3.0,yes,not much,D10,1,0.0670833119071652,0
+40-49,female,no,no,less than half an hr,22.0,no,no,8,8,no,occasionally,not at all,normal,3.0,0,not much,D10,0,0.2929153362342627,0
+60 or older,male,no,no,more than half an hr,23.0,no,yes,7,6,yes,occasionally,very often,high,0.0,0,quite often,D10,1,0.5512834520580008,1
+60 or older,male,no,no,less than half an hr,28.0,no,no,8,8,yes,occasionally,not at all,normal,0.0,0,quite often,D10,1,0.7904309005050736,1
+60 or older,male,yes,yes,less than half an hr,32.0,no,no,8,8,no,often,very often,high,0.0,0,not much,D10,1,0.42622565196928214,0
+40-49,female,yes,no,less than half an hr,33.0,no,no,6,6,no,very often,very often,normal,2.0,yes,not much,D10,1,0.16115773090272695,0
+less than 40,female,yes,no,one hr or more,24.0,no,no,8,8,no,often,sometimes,normal,0.0,0,not much,D10,0,0.07580166199066525,0
+50-59,female,yes,no,less than half an hr,28.0,no,no,7,4,yes,occasionally,very often,high,0.0,0,quite often,D10,1,0.5863953763523199,1
+50-59,male,no,no,less than half an hr,30.0,no,no,7,2,no,often,always,normal,0.0,0,not much,D10,0,0.07317574117418973,0
+50-59,male,yes,yes,one hr or more,30.0,yes,yes,7,7,yes,often,always,high,0.0,0,quite often,D10,1,0.8734337084526322,1
+less than 40,female,yes,no,more than half an hr,27.0,no,no,7,6,no,occasionally,not at all,normal,0.0,0,not much,D10,0,0.03477036005196908,0
+less than 40,female,no,no,more than half an hr,27.0,no,no,9,6,no,always,very often,high,0.0,0,not much,D10,0,0.05087196966851729,0
+less than 40,male,no,no,one hr or more,22.0,yes,no,9,2,no,always,always,high,0.0,0,quite often,D10,0,0.11505782991932188,0
+less than 40,female,no,no,more than half an hr,23.0,no,no,5,4,no,often,very often,normal,0.0,0,not much,D10,0,0.0095268360651746,0
+less than 40,female,yes,no,more than half an hr,18.0,no,no,7,3,yes,often,very often,normal,0.0,0,not much,D10,0,0.35629162399392744,0
+less than 40,male,yes,no,more than half an hr,22.0,no,no,7,5,no,often,very often,normal,0.0,0,not much,D10,0,0.059963820922719034,0
+60 or older,male,yes,yes,more than half an hr,21.0,no,yes,8,4,yes,occasionally,sometimes,normal,0.0,0,quite often,D10,0,0.874379351450535,1
+60 or older,female,no,yes,one hr or more,26.0,no,no,8,6,yes,occasionally,sometimes,normal,0.0,0,not much,D10,1,0.5761028044935779,1
+50-59,female,yes,yes,none,28.0,no,no,6,3,yes,occasionally,always,high,2.0,0,not much,D10,1,0.7720337894833514,1
+less than 40,male,no,yes,more than half an hr,26.0,no,no,6,6,no,occasionally,sometimes,normal,0.0,0,quite often,D10,0,0.015842656601398546,0
+50-59,female,no,yes,less than half an hr,31.0,no,no,7,4,yes,occasionally,very often,high,0.0,0,quite often,D10,0,0.4256763685355173,0
+50-59,male,no,yes,less than half an hr,33.0,no,yes,5,5,yes,occasionally,sometimes,high,0.0,0,not much,D10,0,0.15391870125493406,0
+less than 40,female,no,yes,one hr or more,30.0,no,no,7,3,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.017956225200244896,0
+less than 40,female,yes,no,more than half an hr,23.0,no,yes,6,6,no,often,very often,normal,0.0,0,not much,D10,0,0.04547662770840287,0
+less than 40,female,yes,no,one hr or more,29.0,no,no,6,6,no,often,sometimes,normal,2.0,0,quite often,D10,0,0.06067538176143374,0
+40-49,female,yes,no,more than half an hr,17.0,no,no,7,7,no,very often,sometimes,normal,3.0,0,not much,D10,0,0.124777023297964,0
+50-59,female,yes,no,less than half an hr,24.0,no,no,8,5,yes,occasionally,sometimes,normal,2.0,0,not much,D10,0,0.6008698454694889,1
+60 or older,male,yes,no,more than half an hr,26.0,no,yes,8,3,yes,occasionally,sometimes,normal,0.0,0,quite often,D10,1,0.45612879694014885,0
+less than 40,female,yes,no,one hr or more,27.0,no,yes,8,6,no,very often,very often,normal,0.0,0,not much,D10,0,0.1304539962607657,0
+40-49,male,yes,yes,more than half an hr,21.0,no,no,6,4,yes,occasionally,sometimes,normal,0.0,0,not much,D10,1,0.47663032575695263,0
+40-49,female,yes,yes,less than half an hr,26.0,no,no,7,4,no,occasionally,very often,high,0.0,0,quite often,D10,0,0.0981871354199986,0
+less than 40,male,yes,no,one hr or more,20.0,no,no,7,6,no,occasionally,not at all,normal,0.0,0,not much,D10,0,0.03400590603559196,0
+less than 40,male,no,no,more than half an hr,22.0,no,no,6,6,no,occasionally,sometimes,low,0.0,0,not much,D10,0,0.04572627526886966,0
+less than 40,male,yes,no,more than half an hr,21.0,yes,no,8,8,no,occasionally,very often,normal,0.0,0,not much,D10,0,0.05910085627814248,0
+less than 40,female,yes,no,one hr or more,26.0,no,no,7,5,no,often,sometimes,low,0.0,0,not much,D10,0,0.046278312610079336,0
+less than 40,female,yes,no,none,21.0,no,yes,9,8,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.03918391797230555,0
+less than 40,female,yes,no,none,21.0,no,yes,8,8,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.03709576742292091,0
+less than 40,female,yes,no,more than half an hr,24.0,no,no,8,8,yes,often,sometimes,normal,0.0,0,quite often,D10,0,0.2487108263090873,0
+less than 40,male,no,no,more than half an hr,24.0,yes,yes,7,6,no,often,sometimes,normal,0.0,0,not much,D10,0,0.03597018533521922,0
+less than 40,male,no,no,less than half an hr,26.0,no,yes,6,4,no,occasionally,very often,normal,0.0,0,not much,D10,0,0.01603937597645888,0
+50-59,male,yes,no,less than half an hr,32.0,no,no,8,4,yes,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.38776607679795005,0
+40-49,male,yes,no,more than half an hr,34.0,no,no,7,5,no,often,sometimes,normal,0.0,0,quite often,D10,0,0.11300756272942378,0
+less than 40,male,no,no,more than half an hr,30.0,no,no,7,4,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.013889386858985102,0
+50-59,female,no,yes,more than half an hr,42.0,no,no,7,3,yes,occasionally,always,high,0.0,0,not much,D10,0,0.6793431788286319,1
+less than 40,male,yes,no,less than half an hr,33.0,no,no,8,4,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.016163974691078435,0
+less than 40,male,no,no,one hr or more,23.0,no,no,7,5,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.006527112083257477,0
+50-59,male,yes,yes,more than half an hr,27.0,no,yes,7,5,no,occasionally,sometimes,high,0.0,0,not much,D10,0,0.14327142116005567,0
+40-49,female,no,no,one hr or more,25.0,no,no,5,4,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.021729360625551235,0
+less than 40,female,no,no,more than half an hr,28.0,no,no,6,5,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.012854892268030106,0
+40-49,female,no,no,less than half an hr,28.0,no,no,6,4,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.018339816859671697,0
+40-49,female,no,no,less than half an hr,33.0,no,no,7,5,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.018427396239406636,0
+50-59,female,no,no,less than half an hr,33.0,no,no,7,5,yes,occasionally,sometimes,normal,0.0,0,quite often,D10,0,0.10671271427949156,0
+50-59,female,no,no,more than half an hr,28.0,no,no,7,3,no,occasionally,sometimes,normal,0.0,0,quite often,D10,0,0.033407725256947636,0
+less than 40,female,no,no,less than half an hr,28.0,no,no,6,3,no,occasionally,not at all,normal,0.0,0,quite often,D10,0,0.010930048068762771,0
+40-49,female,yes,yes,more than half an hr,36.0,no,no,7,6,yes,occasionally,sometimes,normal,0.0,0,quite often,D10,0,0.4475932203775063,0
+less than 40,female,no,no,more than half an hr,33.0,no,no,8,4,no,occasionally,sometimes,normal,0.0,0,quite often,D10,0,0.005628869581987011,0
+less than 40,female,no,no,less than half an hr,28.0,no,no,6,5,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.005083440081267145,0
+40-49,male,yes,no,more than half an hr,28.0,no,no,7,5,no,occasionally,sometimes,normal,0.0,0,quite often,D10,0,0.05307409121222237,0
+less than 40,male,no,no,more than half an hr,33.0,no,no,8,4,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.015205210515422613,0
+40-49,female,yes,no,less than half an hr,38.0,no,no,7,4,no,occasionally,not at all,normal,0.0,0,quite often,D10,0,0.08072339848974487,0
+50-59,female,no,yes,more than half an hr,33.0,no,no,6,4,yes,occasionally,sometimes,high,0.0,0,quite often,D10,0,0.2680358752254731,0
+40-49,male,no,no,less than half an hr,38.0,no,no,5,4,yes,occasionally,sometimes,normal,0.0,0,quite often,D10,0,0.11736744171499576,0
+40-49,female,yes,no,less than half an hr,36.0,no,no,7,5,no,occasionally,sometimes,normal,0.0,0,quite often,D10,0,0.019345702957296013,0
+less than 40,female,yes,no,less than half an hr,33.0,no,no,6,4,no,occasionally,very often,normal,0.0,0,quite often,D10,0,0.02527001606736734,0
+less than 40,female,no,no,more than half an hr,33.0,no,no,7,4,no,often,not at all,normal,0.0,0,quite often,D10,0,0.018623374691930428,0
+40-49,female,no,no,less than half an hr,38.0,no,no,6,4,no,occasionally,sometimes,normal,0.0,0,quite often,D10,0,0.013572599950725467,0
+40-49,female,yes,no,more than half an hr,36.0,no,no,7,3,yes,occasionally,sometimes,normal,0.0,0,quite often,D10,0,0.17656708555173337,0
+less than 40,female,no,no,less than half an hr,33.0,no,no,7,4,no,occasionally,sometimes,normal,0.0,0,quite often,D10,0,0.008358615633410005,0
+50-59,male,no,no,less than half an hr,38.0,no,no,6,3,yes,occasionally,sometimes,normal,0.0,0,quite often,D10,0,0.0837465983692511,0
+60 or older,female,yes,no,less than half an hr,38.0,no,no,5,2,yes,occasionally,very often,high,0.0,0,quite often,D10,1,0.8779499059879066,1
+60 or older,male,no,yes,less than half an hr,33.0,no,no,6,2,yes,occasionally,very often,high,0.0,0,quite often,D10,1,0.6885308720045132,1
+less than 40,female,no,no,less than half an hr,33.0,no,no,8,3,no,occasionally,sometimes,normal,0.0,0,quite often,D10,0,0.008307625953255066,0
+less than 40,female,yes,yes,more than half an hr,38.0,no,no,8,4,yes,occasionally,sometimes,normal,0.0,0,quite often,D10,0,0.14675913647857944,0
+less than 40,male,yes,no,less than half an hr,32.0,no,no,6,4,no,often,sometimes,normal,0.0,0,quite often,D10,0,0.03367283560492467,0
+less than 40,male,no,no,more than half an hr,33.0,no,no,8,3,no,often,sometimes,normal,0.0,0,quite often,D10,0,0.020106852580450002,0
+40-49,female,yes,no,none,22.0,no,no,10,10,yes,occasionally,always,normal,2.0,0,not much,D10,0,0.8755671608244323,1
+40-49,male,yes,no,none,24.0,no,no,8,8,no,occasionally,sometimes,normal,0.0,0,not much,D10,1,0.04424306861742976,0
+60 or older,female,yes,yes,more than half an hr,23.0,no,no,9,9,yes,occasionally,always,high,3.0,0,quite often,D10,1,0.9280087630408177,1
+60 or older,female,yes,yes,less than half an hr,27.0,no,no,7,7,yes,occasionally,sometimes,high,3.0,0,quite often,D10,1,0.9116105621583966,1
+60 or older,male,yes,yes,more than half an hr,24.0,no,yes,7,7,yes,occasionally,always,high,0.0,0,not much,D10,1,0.6274121072310349,1
+less than 40,female,yes,no,none,18.0,no,no,8,8,yes,often,sometimes,normal,0.0,0,not much,D10,0,0.25593254104086954,0
+less than 40,female,yes,no,none,20.0,no,no,9,9,no,often,sometimes,normal,0.0,0,not much,D10,0,0.04620991430640312,0
+less than 40,female,no,no,more than half an hr,19.0,no,no,7,7,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.010801502650818633,0
+less than 40,male,yes,no,one hr or more,28.0,yes,yes,7,7,no,often,not at all,normal,0.0,0,not much,D10,1,0.04854419706683459,0
+less than 40,female,no,no,less than half an hr,19.0,no,no,8,8,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.024920872846915028,0
+less than 40,male,no,no,more than half an hr,25.0,yes,yes,7,5,no,often,sometimes,normal,0.0,0,quite often,D10,0,0.027460370021197604,0
+less than 40,male,no,no,less than half an hr,25.0,no,yes,7,7,no,often,sometimes,normal,0.0,0,not much,D10,0,0.025713812950902387,0
+less than 40,male,no,no,less than half an hr,24.0,yes,yes,10,7,no,always,always,normal,0.0,0,not much,D10,0,0.03762947140151981,0
+less than 40,male,yes,yes,more than half an hr,27.0,no,no,7,5,no,occasionally,sometimes,high,0.0,0,not much,D10,0,0.05987716059758313,0
+less than 40,male,yes,no,more than half an hr,19.0,yes,yes,7,5,no,occasionally,not at all,normal,0.0,0,not much,D10,0,0.04558364122396984,0
+less than 40,male,no,no,none,25.0,yes,yes,10,10,no,often,very often,normal,0.0,0,quite often,D10,0,0.063872563994998,0
+less than 40,male,no,no,less than half an hr,28.0,no,no,8,8,yes,occasionally,sometimes,normal,0.0,0,quite often,D10,0,0.43189280822350984,0
+less than 40,male,yes,no,one hr or more,25.0,no,no,5,5,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.015912278604681352,0
+less than 40,male,yes,no,more than half an hr,24.0,no,no,6,5,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.027031868387103582,0
+less than 40,female,yes,no,less than half an hr,21.0,no,no,8,7,no,often,sometimes,normal,0.0,0,not much,D10,0,0.016053345280410226,0
+less than 40,female,yes,no,more than half an hr,23.0,no,no,9,8,no,often,sometimes,normal,0.0,0,not much,D10,0,0.016675454442927565,0
+less than 40,male,no,yes,less than half an hr,28.0,yes,yes,8,4,no,always,always,normal,0.0,0,not much,D10,0,0.03034189917099564,0
+less than 40,male,no,no,less than half an hr,20.0,no,no,7,4,no,often,sometimes,normal,0.0,0,quite often,D10,0,0.009483521781016508,0
+less than 40,male,no,no,more than half an hr,18.0,no,no,6,1,no,always,sometimes,normal,0.0,0,quite often,D10,0,0.01253588305925083,0
+less than 40,male,no,no,one hr or more,25.0,no,no,6,6,no,always,always,normal,0.0,0,not much,D10,0,0.02682990918098383,0
+less than 40,male,yes,yes,less than half an hr,28.0,no,no,6,2,no,occasionally,not at all,high,0.0,0,quite often,D10,0,0.09758726681797775,0
+less than 40,male,yes,no,less than half an hr,27.0,yes,yes,6,6,no,always,sometimes,normal,0.0,0,quite often,D10,0,0.04088442406114676,0
+less than 40,male,no,no,less than half an hr,20.0,no,no,8,6,no,always,not at all,normal,0.0,0,not much,D10,0,0.01719037614769136,0
+less than 40,male,yes,no,less than half an hr,20.0,no,no,7,4,no,often,sometimes,normal,0.0,0,quite often,D10,0,0.03769977435240331,0
+less than 40,male,no,yes,one hr or more,17.0,no,no,8,0,no,occasionally,not at all,normal,0.0,0,not much,D10,0,0.038837032078282235,0
+less than 40,male,no,yes,less than half an hr,26.0,no,no,6,4,no,very often,sometimes,normal,0.0,0,quite often,D10,0,0.013155381104672603,0
+less than 40,male,no,no,more than half an hr,21.0,no,no,7,4,no,occasionally,sometimes,normal,0.0,0,quite often,D10,0,0.01741175152133655,0
+less than 40,male,yes,no,less than half an hr,29.0,no,no,8,7,no,often,sometimes,low,0.0,0,not much,D10,0,0.060587051382817676,0
+less than 40,male,yes,yes,more than half an hr,29.0,no,yes,6,4,no,occasionally,sometimes,normal,0.0,0,quite often,D10,0,0.03847188056754956,0
+less than 40,male,yes,no,more than half an hr,24.0,yes,yes,8,8,no,occasionally,sometimes,high,0.0,0,not much,D10,0,0.08731790242007834,0
+less than 40,male,yes,no,less than half an hr,23.0,no,no,5,5,no,always,sometimes,normal,0.0,0,not much,D10,0,0.03227991448066307,0
+less than 40,male,yes,no,less than half an hr,23.0,no,no,5,5,no,occasionally,not at all,normal,0.0,0,not much,D10,0,0.022826086485528904,0
+less than 40,female,yes,no,more than half an hr,29.0,no,no,6,3,no,occasionally,sometimes,normal,0.0,0,quite often,D10,0,0.02199295580459897,0
+less than 40,female,no,no,none,19.0,no,no,9,5,no,very often,sometimes,normal,2.0,0,not much,D10,0,0.04572397043649911,0
+less than 40,male,no,no,less than half an hr,23.0,yes,yes,8,6,no,very often,sometimes,normal,0.0,0,not much,D10,0,0.020183911012991572,0
+less than 40,male,no,no,one hr or more,17.0,no,no,6,6,no,often,sometimes,normal,0.0,0,not much,D10,0,0.023660565047265596,0
+50-59,female,yes,no,one hr or more,23.0,no,no,6,5,no,occasionally,sometimes,high,2.0,0,not much,D10,0,0.12973649821671443,0
+40-49,male,yes,no,less than half an hr,24.0,no,no,7,5,no,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.04488254383614679,0
+less than 40,female,yes,no,less than half an hr,25.0,no,no,8,4,yes,occasionally,sometimes,normal,0.0,0,not much,D10,0,0.28350152358616487,0
+50-59,female,yes,no,less than half an hr,35.0,no,no,8,5,yes,often,very often,normal,2.0,0,quite often,D10,1,0.41215619214618143,0
+40-49,female,yes,yes,more than half an hr,33.0,no,no,7,2,yes,occasionally,sometimes,high,0.0,0,quite often,D10,1,0.3406789296069467,0
+40-49,female,yes,no,one hr or more,34.0,no,no,6,2,yes,always,very often,normal,0.0,0,quite often,D10,1,0.6319077740920206,1
+50-59,male,yes,yes,more than half an hr,36.0,yes,no,6,4,yes,often,very often,high,0.0,0,not much,D10,1,0.7374401971590419,1
+60 or older,male,no,no,less than half an hr,30.0,no,yes,6,2,yes,often,always,high,0.0,0,not much,D10,1,0.5341931694601815,1
+less than 40,male,yes,no,one hr or more,28.0,yes,yes,5,3,yes,always,always,normal,0.0,0,quite often,D10,1,0.6132011490987307,1
+40-49,male,yes,yes,less than half an hr,35.0,yes,yes,5,2,yes,very often,sometimes,high,0.0,0,not much,D10,1,0.6278277975142655,1
+40-49,male,no,no,one hr or more,24.0,no,yes,6,5,no,occasionally,not at all,normal,0.0,0,not much,D10,0,0.06737558567236075,0
+50-59,female,no,yes,one hr or more,22.0,no,no,8,5,yes,occasionally,always,normal,3.0,0,not much,D10,1,0.6865163915939768,1
+less than 40,male,no,no,less than half an hr,30.0,no,yes,8,8,yes,occasionally,sometimes,normal,0.0,0,not much,D10,1,0.05833479324426237,0
+40-49,male,yes,yes,one hr or more,22.0,no,no,7,6,yes,occasionally,sometimes,high,0.0,0,not much,D10,1,0.769520603634229,1
+less than 40,male,yes,no,more than half an hr,22.0,no,no,8,6,no,often,sometimes,normal,0.0,0,not much,D10,1,0.01225777962932758,0
+60 or older,male,yes,yes,more than half an hr,27.0,no,no,6,5,yes,occasionally,sometimes,high,0.0,0,quite often,D10,1,0.7399219913838821,1
+60 or older,male,no,yes,none,23.0,no,no,6,5,yes,occasionally,sometimes,high,0.0,0,not much,D10,0,0.9176836892874884,1
+60 or older,male,no,yes,less than half an hr,27.0,no,yes,6,5,yes,occasionally,very often,high,0.0,0,not much,D10,0,0.5995148907635112,1
+60 or older,female,yes,yes,one hr or more,29.0,no,no,7,4,yes,occasionally,sometimes,high,2.0,0,quite often,D10,1,0.8873801467151818,1
