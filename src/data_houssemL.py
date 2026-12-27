@@ -27,6 +27,7 @@ D10_TEXT_COLUMNS = [
 ]
 # Column names kept exactly as in the CSV (typos included, per team rule).
 D10_NUMERIC_COLUMNS = ["BMI", "Pregancies"]
+D10_PATIENTS = 238   # real number of patients in D10 (952 lines = 4 copies)
 
 
 def load_d10(remove_duplicates=True, path=D10_PATH, verbose=True):
@@ -79,6 +80,35 @@ def load_d10(remove_duplicates=True, path=D10_PATH, verbose=True):
     y = df["Diabetic"]
     X = df.drop(columns=["Diabetic"])
     return X, y
+
+
+def load_d10_patients(path=D10_PATH):
+    """D10 without its hidden copies: one row per patient (238 rows).
+
+    The 952 lines of the file are 4 consecutive blocks of 238 lines, and line i
+    of every block describes the same patient: the four copies never differ by
+    more than 3 of the 18 columns (docs/week12/d10_four_copies.md). Removing
+    EXACT duplicates leaves 319 rows because of these small differences.
+
+    Each value is the most frequent one among the 4 copies (first copy if tied).
+    Returns X, y, all_rows: all_rows is the full cleaned table with the
+    columns "patient" and "block", used to split by patient.
+    """
+    df = pd.read_csv(path)
+    for c in D10_TEXT_COLUMNS:
+        df[c] = df[c].str.strip().str.lower()
+    df["RegularMedicine"] = df["RegularMedicine"].replace({"o": "no"})
+    df["patient"] = np.arange(len(df)) % D10_PATIENTS
+    df["block"] = np.arange(len(df)) // D10_PATIENTS
+
+    def most_frequent(values):
+        values = values.dropna()
+        counts = values.value_counts()
+        return next((v for v in values if counts[v] == counts.max()), np.nan)
+
+    one = df.drop(columns="block").groupby("patient").agg(most_frequent)
+    y = (one["Diabetic"] == "yes").astype(int)
+    return one.drop(columns="Diabetic"), y, df
 
 
 def load_d11(remove_duplicates=True, path=D11_PATH, verbose=True):
