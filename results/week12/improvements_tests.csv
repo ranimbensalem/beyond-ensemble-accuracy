@@ -1,0 +1,77 @@
+dataset,model,baseline,metric,difference,p_value
+D10,ANN without early stopping,ANN alone,accuracy,0.1271572104018913,0.04328034734888784
+D10,ANN without early stopping,ANN alone,recall,0.41581196581196583,0.011259456335227529
+D10,ANN without early stopping,ANN alone,f1,0.4097376906573748,0.0013228204883249908
+D10,ANN without early stopping,ANN alone,roc_auc,0.22830721747388413,0.0005392372762352822
+D10,Classical Stacking + ANN,Classical Stacking,accuracy,0.0014184397163120588,0.6533976653313035
+D10,Classical Stacking + ANN,Classical Stacking,recall,0.005555555555555558,0.6533976653313035
+D10,Classical Stacking + ANN,Classical Stacking,f1,0.005664488017429196,0.6533976653313035
+D10,Classical Stacking + ANN,Classical Stacking,roc_auc,-0.0010456518789852284,0.54409883346946
+D10,Classical Stacking + ANN without early stopping,Classical Stacking,accuracy,8.865248226951709e-05,0.9955329478460269
+D10,Classical Stacking + ANN without early stopping,Classical Stacking,recall,0.011538461538461553,0.8062402537946917
+D10,Classical Stacking + ANN without early stopping,Classical Stacking,f1,0.004065031201040611,0.9236827364812491
+D10,Classical Stacking + ANN without early stopping,Classical Stacking,roc_auc,-0.0032112332112332444,0.5942427044728877
+D10,Two-Level Stacking + ANN,Two-Level Stacking,accuracy,0.0,1.0
+D10,Two-Level Stacking + ANN,Two-Level Stacking,recall,-0.005555555555555558,0.6533976653313035
+D10,Two-Level Stacking + ANN,Two-Level Stacking,f1,-0.0014762422085076463,0.8699043558955903
+D10,Two-Level Stacking + ANN,Two-Level Stacking,roc_auc,0.0017083842083842023,0.26263153744882106
+D10,Two-Level Stacking + ANN without early stopping,Two-Level Stacking,accuracy,0.0015366430260047284,0.9208138885837649
+D10,Two-Level Stacking + ANN without early stopping,Two-Level Stacking,recall,0.00042735042735041103,0.9932876236280996
+D10,Two-Level Stacking + ANN without early stopping,Two-Level Stacking,f1,0.0009623766395535268,0.9833458826702933
+D10,Two-Level Stacking + ANN without early stopping,Two-Level Stacking,roc_auc,0.002539682539682538,0.6177604033910498
+D10,CatBoost ordered,CatBoost,accuracy,0.01119976359338059,0.41540268496467975
+D10,CatBoost ordered,CatBoost,recall,0.06538461538461539,0.051852120631434295
+D10,CatBoost ordered,CatBoost,f1,0.03817577788511826,0.1823214627611751
+D10,CatBoost ordered,CatBoost,roc_auc,0.0066890516890517095,0.37612020683116887
+D10,CatBoost class weights,CatBoost,accuracy,-0.0070330969267139816,0.8002503543188415
+D10,CatBoost class weights,CatBoost,recall,0.13547008547008546,0.03935299790380126
+D10,CatBoost class weights,CatBoost,f1,0.03716951499362927,0.5278861438575727
+D10,CatBoost class weights,CatBoost,roc_auc,-0.0011545244878577924,0.8752991485418936
+D10,"LogitBoost depth 3, no shrinkage",LogitBoost,accuracy,-0.0014775413711583937,0.9592038952739282
+D10,"LogitBoost depth 3, no shrinkage",LogitBoost,recall,0.011111111111111105,0.880734715455531
+D10,"LogitBoost depth 3, no shrinkage",LogitBoost,f1,0.004878414621480472,0.9301743389290008
+D10,"LogitBoost depth 3, no shrinkage",LogitBoost,roc_auc,-0.04860449735449734,0.020445794193383382
+D10,CatBoost native text,CatBoost,accuracy,0.0013593380614656794,0.956410365083345
+D10,CatBoost native text,CatBoost,recall,-0.005982905982905973,0.9437632728660983
+D10,CatBoost native text,CatBoost,f1,-0.005311764654251309,0.9430641251675337
+D10,CatBoost native text,CatBoost,roc_auc,-0.009032017365350678,0.43943733230346793
+D10,CatBoost native text + ordered,CatBoost,accuracy,0.009840425531914894,0.6933314845068126
+D10,CatBoost native text + ordered,CatBoost,recall,0.04829059829059831,0.5555706756446817
+D10,CatBoost native text + ordered,CatBoost,f1,0.02953738859286086,0.6240790273540125
+D10,CatBoost native text + ordered,CatBoost,roc_auc,-0.009736128069461395,0.324945246899367
+D10,CatBoost without RegularMedicine,CatBoost,accuracy,-0.06294326241134754,0.008092950652802772
+D10,CatBoost without RegularMedicine,CatBoost,recall,-0.20641025641025643,0.009062356790823407
+D10,CatBoost without RegularMedicine,CatBoost,f1,-0.18316867869620596,0.012335848645512657
+D10,CatBoost without RegularMedicine,CatBoost,roc_auc,-0.040864197530864184,0.06444855339635958
+D11,ANN without early stopping,ANN alone,accuracy,0.045921144231377733,0.1806920423885842
+D11,ANN without early stopping,ANN alone,recall,0.036878471751795164,0.22792339126328995
+D11,ANN without early stopping,ANN alone,f1,0.0390930782549141,0.1460205237095091
+D11,ANN without early stopping,ANN alone,roc_auc,0.05181814836558997,0.1839184376579523
+D11,Classical Stacking + ANN,Classical Stacking,accuracy,0.0005835073729510606,0.8869921099482109
+D11,Classical Stacking + ANN,Classical Stacking,recall,0.0027593370365352437,0.5526209573594517
+D11,Classical Stacking + ANN,Classical Stacking,f1,0.0013245114284390718,0.7454735784754425
+D11,Classical Stacking + ANN,Classical Stacking,roc_auc,0.00020033920928107888,0.889594675531978
+D11,Classical Stacking + ANN without early stopping,Classical Stacking,accuracy,0.01250553762420099,0.15595398772866825
+D11,Classical Stacking + ANN without early stopping,Classical Stacking,recall,0.03246172605338029,0.023150757003660816
+D11,Classical Stacking + ANN without early stopping,Classical Stacking,f1,0.01825543154762128,0.04791910256279349
+D11,Classical Stacking + ANN without early stopping,Classical Stacking,roc_auc,0.007313238361425175,0.17052489332485166
+D11,Two-Level Stacking + ANN,Two-Level Stacking,accuracy,0.006118600088601981,0.3464276180177718
+D11,Two-Level Stacking + ANN,Two-Level Stacking,recall,-0.00440771349862259,0.5391521244984193
+D11,Two-Level Stacking + ANN,Two-Level Stacking,f1,0.0029405978915752955,0.5379141728729413
+D11,Two-Level Stacking + ANN,Two-Level Stacking,roc_auc,0.005690369500602954,0.14720166841403612
+D11,Two-Level Stacking + ANN without early stopping,Two-Level Stacking,accuracy,0.015705335105373072,0.31716501119798435
+D11,Two-Level Stacking + ANN without early stopping,Two-Level Stacking,recall,0.013710879284649773,0.5449853568267837
+D11,Two-Level Stacking + ANN without early stopping,Two-Level Stacking,f1,0.014406599208139921,0.36882765500783893
+D11,Two-Level Stacking + ANN without early stopping,Two-Level Stacking,roc_auc,0.01704146114230564,0.0404273558777083
+D11,CatBoost ordered,CatBoost,accuracy,0.0034972470096829244,0.7673878300410779
+D11,CatBoost ordered,CatBoost,recall,-0.004380616899245819,0.7574214391101041
+D11,CatBoost ordered,CatBoost,f1,0.0010774138649236671,0.9306839353684192
+D11,CatBoost ordered,CatBoost,roc_auc,0.006394713821440138,0.46822601064168234
+D11,CatBoost class weights,CatBoost,accuracy,-0.0017517878615277427,0.7949859756262493
+D11,CatBoost class weights,CatBoost,recall,-0.033021722440500396,0.019782091862162253
+D11,CatBoost class weights,CatBoost,f1,-0.011603424479800799,0.16744178477323274
+D11,CatBoost class weights,CatBoost,roc_auc,0.0006556289839946272,0.8720849068461948
+D11,"LogitBoost depth 3, no shrinkage",LogitBoost,accuracy,0.001163217517878623,0.9363266103833381
+D11,"LogitBoost depth 3, no shrinkage",LogitBoost,recall,0.015964413132818503,0.5428185702867254
+D11,"LogitBoost depth 3, no shrinkage",LogitBoost,f1,0.005724835772790356,0.7081498854922581
+D11,"LogitBoost depth 3, no shrinkage",LogitBoost,roc_auc,-0.01562003960786873,0.15233349489118506

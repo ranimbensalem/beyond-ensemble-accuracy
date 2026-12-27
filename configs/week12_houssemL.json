@@ -1,0 +1,25 @@
+{
+  "seed": 42,
+  "datasets": ["D10", "D11"],
+  "folds": 5,
+  "repeats": 3,
+  "leakage": {
+    "models": ["Decision Tree", "Random Forest", "AdaBoost", "CatBoost", "LightGBM", "LogitBoost", "Classical Stacking", "ANN (MLP)"],
+    "duplicate_shares": [0.0, 0.1, 0.2, 0.35, 0.5, 0.65],
+    "single_split_models": ["Decision Tree", "Random Forest", "AdaBoost", "Classical Stacking"],
+    "single_split_seeds": 100
+  },
+  "tuning": {
+    "outer_repeats": 2,
+    "inner_folds": 3,
+    "budget": 16,
+    "models": ["CatBoost", "LogitBoost", "Random Forest", "ANN (MLP)"]
+  },
+  "robustness": {
+    "models": ["Decision Tree", "Random Forest", "Extra Trees", "CatBoost", "LogitBoost", "Classical Stacking", "ANN (MLP)"],
+    "noise": [0.1, 0.25, 0.5, 1.0],
+    "missing": [0.1, 0.2, 0.3, 0.5],
+    "label_noise": [0.1, 0.2, 0.3]
+  },
+  "xai": {"lime_patients": 40, "permutation_repeats": 20}
+}

@@ -1,0 +1,13 @@
+dataset,comparison,value
+D10,SHAP: stability between folds (Spearman),0.8727941176470588
+D10,SHAP vs permutation (Spearman),0.49019607843137264
+D10,"SHAP vs LIME, global (Spearman)",0.5686274509803922
+D10,"SHAP vs LIME, per patient (mean Spearman)",0.5306372549019608
+D10,"SHAP vs LIME, per patient (shared top-3 features)",0.6249999999999999
+D10,SHAP: strict vs duplicates kept (Spearman),0.9240196078431374
+D11,SHAP: stability between folds (Spearman),0.8668421052631577
+D11,SHAP vs permutation (Spearman),0.7175438596491229
+D11,"SHAP vs LIME, global (Spearman)",0.8333333333333334
+D11,"SHAP vs LIME, per patient (mean Spearman)",0.5817982456140351
+D11,"SHAP vs LIME, per patient (shared top-3 features)",0.5833333333333333
+D11,SHAP: strict vs duplicates kept (Spearman),0.9859649122807018
