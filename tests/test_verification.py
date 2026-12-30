@@ -171,3 +171,79 @@ def test_v8_xai_additivity_and_noise_sanity():
 
     noise_df = run_noise_feature_sanity(X_tr, y_tr, X_te, y_te, ann_p, cb_p, rf_p, seed=SEED)
     assert noise_df["abs_noise_lt_0_02"].all(), f"Noise feature importance too high:\n{noise_df}"
+
+
+def test_ann_v2_cat_vocab_train_only_and_unk():
+    """ANN v2: Categorical vocab is learned strictly on train, unseen categories map to UNK (0), and cat cols stay unscaled."""
+    from src.ann_v2 import TabularANNv2Classifier, make_v2_pipeline
+
+    X, y = load_dataset("D1", drop_duplicates=True)
+    tr, te = get_outer_splits(X, y)[0]
+    X_tr, y_tr = X.iloc[tr].copy(), y.iloc[tr].copy()
+    X_te = X.iloc[te].copy()
+    # Inject unseen category value in test only
+    X_te.iloc[0, 10] = 99
+
+    set_all_seeds(SEED)
+    est = TabularANNv2Classifier(
+        num_indices=(0, 3, 4, 7, 9),
+        cat_indices=(2, 6, 10),
+        d_cat_emb=4,
+        hidden_dims=(32,),
+        max_epochs=10,
+        random_state=SEED,
+    )
+    pipe = make_v2_pipeline(est, cat_indices=(2, 6, 10), treat_chol_zero=True, add_missing_indicator=True)
+    pipe.fit(X_tr, y_tr)
+
+    model = pipe.named_steps["model"]
+    # Unseen value 99 must not be in train-learned vocab for col 10
+    assert 99 not in model.cat_vocabs_[10]
+    # Categorical columns must not be scaled by SelectiveStandardScaler
+    assert 10 not in pipe.named_steps["scaler"].scale_indices_
+    probs = pipe.predict_proba(X_te)
+    assert probs.shape == (len(X_te), 2)
+    assert np.all(np.isfinite(probs))
+
+
+def test_ann_v2_label_shuffle_and_reproducibility():
+    """ANN v2: Shuffled labels give ~0.50 AUC and identical seeds produce bit-exact probabilities."""
+    from src.ann_v2 import TabularANNv2Classifier, make_v2_pipeline
+
+    X, y = load_dataset("D1", drop_duplicates=True)
+    splits = get_outer_splits(X, y)[:2]
+    rng = np.random.default_rng(SEED)
+
+    aucs = []
+    for tr, te in splits:
+        y_shuf = pd.Series(rng.permutation(y.iloc[tr].to_numpy()), index=y.iloc[tr].index)
+        set_all_seeds(SEED)
+        est = TabularANNv2Classifier(
+            num_indices=(0, 3, 4, 7, 9),
+            cat_indices=(2, 6, 10),
+            d_cat_emb=4,
+            hidden_dims=(64, 32),
+            max_epochs=30,
+            random_state=SEED,
+        )
+        pipe = make_v2_pipeline(est, cat_indices=(2, 6, 10), treat_chol_zero=True, add_missing_indicator=True)
+        pipe.fit(X.iloc[tr], y_shuf)
+        aucs.append(roc_auc_score(y.iloc[te], pipe.predict_proba(X.iloc[te])[:, 1]))
+    assert 0.35 <= float(np.mean(aucs)) <= 0.65
+
+    tr0, te0 = splits[0]
+    probs = []
+    for _ in range(2):
+        set_all_seeds(SEED)
+        est = TabularANNv2Classifier(
+            num_indices=(0, 3, 4, 7, 9),
+            cat_indices=(2, 6, 10),
+            d_cat_emb=4,
+            hidden_dims=(64, 32),
+            max_epochs=25,
+            random_state=SEED,
+        )
+        pipe = make_v2_pipeline(est, cat_indices=(2, 6, 10), treat_chol_zero=True, add_missing_indicator=True)
+        pipe.fit(X.iloc[tr0], y.iloc[tr0])
+        probs.append(pipe.predict_proba(X.iloc[te0])[:, 1])
+    assert np.max(np.abs(probs[0] - probs[1])) == 0.0
