@@ -1,0 +1,2 @@
+comparison,delta_log_loss,ll_wins_e2_over_e1_15,delta_accuracy,delta_roc_auc,extra_time_s,keep_e2,selected_seed_variant
+e2_20seeds vs e1_10seeds,-0.00037688007152586467,8,0.0003635532323736923,5.4600874617727335e-05,970.5297265052795,False,e1_10seeds
