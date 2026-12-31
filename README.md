@@ -58,7 +58,7 @@ Mean ROC-AUC with the strict protocol, before any tuning of the ANN:
 | Dataset | Best ensemble | ROC-AUC | ANN ROC-AUC |
 |---|---|---|---|
 | D1 | CatBoost | 0.933 | 0.899 |
-| D2 | Multi-Level Stacking | 0.916 | 0.877 |
+| D2 | Extra Trees | 0.915 | 0.852 |
 | D4 | CatBoost | 0.913 | 0.838 |
 | D6 | Multi-Level Stacking | 0.751 | 0.615 |
 | D8 | CatBoost | 0.977 | 0.889 |
@@ -70,18 +70,20 @@ All 15 ensembles were compared on every dataset except D9, where 4 were compared
 
 ### Improving the ANN
 
-The ANN was improved on D1, D4, D6, D8, D10 and D11. Mean ROC-AUC on the same 15 tests:
+The ANN was improved on D1, D2, D4, D6, D8, D10 and D11. Mean ROC-AUC on the same 15 tests:
 
 | Dataset | First ANN | Improved ANN | Gain | Best ensemble |
 |---|---|---|---|---|
-| D1 | 0.899 | **0.923** | +0.024 | 0.933 (CatBoost) |
+| D1 | 0.899 | **0.933** | +0.034 | 0.933 (CatBoost) |
+| D2 | 0.852 | **0.921** | +0.068 | 0.915 (Extra Trees) |
 | D4 | 0.838 | **0.917** | +0.079 | 0.913 (CatBoost) |
 | D6 | 0.615 | **0.749** | +0.134 | 0.751 (Multi-Level Stacking) |
 | D8 | 0.889 | **0.957** | +0.068 | 0.977 (CatBoost) |
 | D10 | 0.662 | **0.890** | +0.228 | 0.912 (Classical Stacking) |
 | D11 | 0.731 | **0.783** | +0.052 | 0.811 (Multi-Level Stacking) |
 
-- **D1:** PyTorch network with tuning, handling of missing cholesterol values, and an average of 5 networks. Its SHAP explanations agree strongly with those of CatBoost: both rank ST slope, chest pain type and exercise angina first. The complete study is in `D1/ANN_XAI_findings.md`.
+- **D1:** PyTorch network with learned embeddings for the categorical features, tuning, handling of missing cholesterol values, and an average of 10 networks. It is level with CatBoost, the difference is not significant. The study is in `D1/ANN_v2_findings.md`. The explainability study was done on the previous version of this network (ROC-AUC 0.923): its SHAP values agree strongly with those of CatBoost, and both rank ST slope, chest pain type and exercise angina first (`D1/ANN_XAI_findings.md`).
+- **D2:** same method as D4, each feature is cut into intervals and weighted, and 10 networks are averaged. It has a higher mean score than Extra Trees, but the difference is not significant. The most important features are `ca`, `thal` and `cp`. The study is in `D2/D2_week13.ipynb`.
 - **D4:** each feature is cut into intervals and weighted, and 10 networks are averaged. The result is level with CatBoost, the difference is not significant. The study is in `D4/D4_week13.ipynb`.
 - **D6:** log transform, tuning, and an average of 20 networks that also learn from an Extra Trees model (details below).
 - **D8:** training without early stopping, and an average of 10 networks.
@@ -115,6 +117,8 @@ results/        results of the models on each dataset (CSV files and figures)
 results/D1_extended/   tuning, statistics, robustness and XAI results for D1
 week12/         D10 and D11 study: duplicates, tuning, robustness, improvements and XAI
 results/week12/ results and figures of this study
+results/D1_ann_v2/     step by step study of the final ANN on D1
+D2/week12_results/   ANN comparison, tuning and XAI results for D2
 D4/week12_results/   ANN comparison, tuning, robustness and XAI results for D4
 configs/        settings of the D10 and D11 study
 docs/           notes on the limits, the D10 copies and the D10/D11 results
@@ -146,8 +150,16 @@ python D1/run_experiments.py
 python D1/analyse.py
 python D1/run_ann_enhanced.py
 python D1/run_xai.py
+python D1/run_ann_v2_step0.py
+python D1/run_ann_v2_step1.py
+python D1/run_ann_v2_step2.py --variant a
+python D1/run_ann_v2_step3_combo.py
+python D1/run_ann_v2_step3_optuna.py
+python D1/run_ann_v2_step4.py
 pytest tests/test_verification.py
 ```
+
+  The `run_ann_v2` scripts must be run in this order. Step 2 is run once for each variant (`a`, `b`, `c`, `d`, `e`). The tuning step takes several hours.
 
 - **D6:** Part 2 reads the saved results by default. Set `RUN_AGAIN = True` to compute them again (more than 30 minutes).
 - **D8:** `D8.ipynb` contains the data exploration and the first ensemble models. `D8_ann_xai.ipynb` contains the comparison of the 16 models, the ANN and the explainability analysis. The last part of this notebook also needs `diabetes_data_upload.csv` in a `data/raw/` folder at the root of the repository.
