@@ -70,7 +70,7 @@ All 15 ensembles were compared on every dataset except D9, where 4 were compared
 
 ### Improving the ANN
 
-The ANN was improved on D1, D2, D4, D6, D8, D10 and D11. Mean ROC-AUC on the same 15 tests:
+The ANN was improved on every dataset. Mean ROC-AUC on the same 15 tests:
 
 | Dataset | First ANN | Improved ANN | Gain | Best ensemble |
 |---|---|---|---|---|
@@ -79,32 +79,32 @@ The ANN was improved on D1, D2, D4, D6, D8, D10 and D11. Mean ROC-AUC on the sam
 | D4 | 0.838 | **0.917** | +0.079 | 0.913 (CatBoost) |
 | D6 | 0.615 | **0.749** | +0.134 | 0.751 (Multi-Level Stacking) |
 | D8 | 0.889 | **0.957** | +0.068 | 0.977 (CatBoost) |
+| D9 | 0.832 | **0.839** | +0.006 | 0.837 (CatBoost) |
 | D10 | 0.662 | **0.890** | +0.228 | 0.912 (Classical Stacking) |
 | D11 | 0.731 | **0.783** | +0.052 | 0.811 (Multi-Level Stacking) |
 
 - **D1:** PyTorch network with learned embeddings for the categorical features, tuning, handling of missing cholesterol values, and an average of 10 networks. It is level with CatBoost, the difference is not significant. The study is in `D1/ANN_v2_findings.md`. The explainability study was done on the previous version of this network (ROC-AUC 0.923): its SHAP values agree strongly with those of CatBoost, and both rank ST slope, chest pain type and exercise angina first (`D1/ANN_XAI_findings.md`).
 - **D2:** same method as D4, each feature is cut into intervals and weighted, and 10 networks are averaged. It has a higher mean score than Extra Trees, but the difference is not significant. The most important features are `ca`, `thal` and `cp`. The study is in `D2/D2_week13.ipynb`.
 - **D4:** each feature is cut into intervals and weighted, and 10 networks are averaged. The result is level with CatBoost, the difference is not significant. The study is in `D4/D4_week13.ipynb`.
-- **D6:** log transform, tuning, and an average of 20 networks that also learn from an Extra Trees model (details below).
-- **D8:** training without early stopping, and an average of 10 networks.
+- **D6:** log transform, tuning, and an average of 20 networks that also learn from an Extra Trees model. It is level with Multi-Level Stacking, the difference is not significant. The study is in `D6/D6.ipynb`.
+- **D8:** training without early stopping, and an average of 10 networks. CatBoost keeps the best score. The study is in `D8/D8_ann_xai.ipynb`.
+- **D9:** three hidden layers and calibrated probabilities. The result is level with CatBoost. The scripts are in `D9/`.
 - **D10 and D11:** training without early stopping. Tuning with Optuna reaches 0.896 on D10 and 0.805 on D11, measured on 10 tests. The study is summarized in `docs/week12/results_summary.md`.
 
-#### D6 in detail
+### Robustness and explainability
 
-The complete study on D6 is in `D6/D6.ipynb`. The final ANN averages 20 networks built from the 5 best settings, and also learns from the probabilities of an Extra Trees model. All choices are made with nested cross-validation, on the training patients only.
+| Dataset | Robustness | Most important features |
+|---|---|---|
+| D1 | With 20% of the training values missing, the ANN loses 1.7 points of accuracy and CatBoost 1.9 | ST slope, chest pain type, exercise angina |
+| D2 | The ANN loses the least with noisy values (0.006 of ROC-AUC) | `ca`, `thal`, `cp` |
+| D4 | Logistic Regression loses the least. Without the follow-up time, the ANN falls from 0.917 to 0.800 | Follow-up time, serum creatinine, ejection fraction |
+| D6 | With 50% of the values missing, the ANN keeps the best ROC-AUC (0.709) | Direct bilirubin, SGPT, albumin |
+| D8 | Not tested | Polyuria |
+| D9 | Not tested | Glucose, BMI, age |
+| D10 | With 50% of the values missing, CatBoost falls from 0.909 to 0.811 | Regular medicine, age, family history |
+| D11 | With 50% of the values missing, Classical Stacking falls from 0.810 to 0.595 | Microaneurysms, exudates |
 
-| Step (D6) | ROC-AUC |
-|---|---|
-| First ANN | 0.615 |
-| + log transform of skewed features | 0.698 |
-| + tuning, no early stopping | 0.740 |
-| + average of 10 networks | 0.748 |
-| + Extra Trees teacher, 5 best settings | **0.749** |
-
-- **Comparison:** the final ANN has the highest ROC-AUC of the tuned models. It is level with the best ensemble, Multi-Level Stacking (0.751), and the difference is not statistically significant.
-- **Generalization:** on 15 new test splits it reaches 0.745, against 0.739 for Multi-Level Stacking and 0.747 for Logistic Regression.
-- **Robustness:** the models are tested with noisy values, missing values and fewer training patients.
-- **Explainability:** SHAP values and permutation importance are compared between the ANN, Extra Trees and Logistic Regression. For the ANN, the features with the highest SHAP importance are direct bilirubin, SGPT and albumin.
+The features are ranked with SHAP values, or with permutation importance on D2 and D4. They describe an ANN on D1, D2, D4, D6, D8 and D9, and CatBoost on D10 and D11. On D1, D8 and D9, an earlier version of the ANN is explained, not the final one.
 
 ## Repository structure
 
